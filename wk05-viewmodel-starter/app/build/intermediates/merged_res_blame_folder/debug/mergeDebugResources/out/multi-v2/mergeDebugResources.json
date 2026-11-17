@@ -6622,23 +6622,6 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Triston\\Downloads\\wk05-viewmodel-starter\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\strings.xml",
-                    "from": {
-                        "startLines": "1",
-                        "startColumns": "4",
-                        "startOffsets": "16",
-                        "endColumns": "52",
-                        "endOffsets": "64"
-                    },
-                    "to": {
-                        "startLines": "200",
-                        "startColumns": "4",
-                        "startOffsets": "9768",
-                        "endColumns": "52",
-                        "endOffsets": "9816"
-                    }
-                },
-                {
                     "source": "C:\\Users\\Triston\\.gradle\\caches\\9.5.0\\transforms\\5d5a92fee0904b3f79dfe9e36420245f\\transformed\\core-viewtree-1.0.0\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2",
@@ -6796,23 +6779,6 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Triston\\Downloads\\wk05-viewmodel-starter\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\themes.xml",
-                    "from": {
-                        "startLines": "3",
-                        "startColumns": "4",
-                        "startOffsets": "56",
-                        "endColumns": "87",
-                        "endOffsets": "139"
-                    },
-                    "to": {
-                        "startLines": "333",
-                        "startColumns": "4",
-                        "startOffsets": "18774",
-                        "endColumns": "86",
-                        "endOffsets": "18856"
-                    }
-                },
-                {
                     "source": "C:\\Users\\Triston\\.gradle\\caches\\9.5.0\\transforms\\43b248da46894d61095af734a973ef26\\transformed\\window-1.5.0\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2,3,9,17,25,31,37,49,55,61,62,63,64,70,71,72,73,79,84,103,111,129",
@@ -6832,7 +6798,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\Triston\\Downloads\\wk05-viewmodel-starter\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\colors.xml",
+                    "source": "C:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\colors.xml",
                     "from": {
                         "startLines": "7,2,3,4,5,6,8",
                         "startColumns": "4,4,4,4,4,4,4",
@@ -6887,6 +6853,23 @@
                     }
                 },
                 {
+                    "source": "C:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "16",
+                        "endColumns": "52",
+                        "endOffsets": "64"
+                    },
+                    "to": {
+                        "startLines": "200",
+                        "startColumns": "4",
+                        "startOffsets": "9768",
+                        "endColumns": "52",
+                        "endOffsets": "9816"
+                    }
+                },
+                {
                     "source": "C:\\Users\\Triston\\.gradle\\caches\\9.5.0\\transforms\\ebc7acccc293cb93d3bc7bd46ee5fe7a\\transformed\\savedstate-release\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2",
@@ -6937,6 +6920,23 @@
                         "startOffsets": "7017,7057,7453,7605,7660,8680,8725,8779,8835,8887,8939,8988,9049",
                         "endColumns": "39,46,42,54,46,44,53,55,51,51,48,60,49",
                         "endOffsets": "7052,7099,7491,7655,7702,8720,8774,8830,8882,8934,8983,9044,9094"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\src\\main\\res\\values\\themes.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "56",
+                        "endColumns": "87",
+                        "endOffsets": "139"
+                    },
+                    "to": {
+                        "startLines": "333",
+                        "startColumns": "4",
+                        "startOffsets": "18774",
+                        "endColumns": "86",
+                        "endOffsets": "18856"
                     }
                 },
                 {

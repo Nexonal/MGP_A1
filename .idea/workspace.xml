@@ -4,7 +4,47 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="739585e1-7bce-42e5-a4ad-6e7c08966ab3" name="Changes" comment="" />
+    <list default="true" id="739585e1-7bce-42e5-a4ad-6e7c08966ab3" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/9.5.0/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/.globals.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/.strings.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/_app.work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/buildfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/classloaderscopes.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/entry.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/projectfingerprint.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/2454816d-773a-4e3a-b717-9f68ddb822e5/work.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/e3ebwkmsnfllsrs5le56z3t55/candidates.bin" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/configuration-cache/e3ebwkmsnfllsrs5le56z3t55/candidates.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/android_res_source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/android_res_source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/apk/debug/app-debug.apk" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/apk/debug/app-debug.apk" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_0/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_1/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_2/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_3/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_4/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_5/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_6/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/desugar_graph/debug/dexBuilderDebug/out/currentProject/jar_ea67e30e9db209e9df2b63ffcca6cc1fce20c7b126405179388654d351dbcbf2_bucket_7/graph.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/dex_archive_input_jar_hashes/debug/dexBuilderDebug/out" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/dex_archive_input_jar_hashes/debug/dexBuilderDebug/out" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/mergeDebugResources/compile-file-map.properties" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/mergeDebugResources/compile-file-map.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/mergeDebugResources/merger.xml" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/mergeDebugResources/merger.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/packageDebugResources/merger.xml" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/debug/packageDebugResources/merger.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/mergeDebugAssets/merger.xml" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/mergeDebugAssets/merger.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/packageDebug/tmp/debug/dex-renamer-state.txt" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/incremental/packageDebug/tmp/debug/dex-renamer-state.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/manifest_merge_blame_file/debug/processDebugMainManifest/manifest-merger-blame-debug-report.txt" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/manifest_merge_blame_file/debug/processDebugMainManifest/manifest-merger-blame-debug-report.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/mergeDebugResources.json" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/mergeDebugResources.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values.json" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/intermediates/merged_res_blame_folder/debug/mergeDebugResources/out/multi-v2/values.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/kotlin/compileDebugKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/kotlin/compileDebugKotlin/cacheable/last-build.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/outputs/logs/manifest-merger-debug-report.txt" beforeDir="false" afterPath="$PROJECT_DIR$/wk05-viewmodel-starter/app/build/outputs/logs/manifest-merger-debug-report.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -16,29 +56,29 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 6
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 6
+}</component>
   <component name="ProjectId" id="3MDQdroboYcKlmvUS9FjN1KCpoQ" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "CidrDebugProfileConversion": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.cidr.known.project.marker": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.readMode.enableVisualFormatting": "true",
-    "cf.first.check.clang-format": "false",
-    "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="739585e1-7bce-42e5-a4ad-6e7c08966ab3" name="Changes" comment="" />
