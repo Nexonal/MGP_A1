@@ -35,7 +35,7 @@ private fun Placeholder(label: String, modifier: Modifier = Modifier) {
         Text(label, style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Replace this with your own content.",
+            "Replace this with your own content. Test",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
