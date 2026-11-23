@@ -73,6 +73,7 @@ fun AppScaffold() {
                 Tab.PAGE2 -> Page2()
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> Page4()
+                Tab.PAGE5 -> Page5()
             }
         }
     }
