@@ -1,0 +1,264 @@
+package com.nyp.scaffoldingapp.ui.pages
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+
+data class UserAccount(
+    val name: String,
+    val password: String
+)
+@Composable
+fun Page1(modifier: Modifier = Modifier) {
+    val accounts = remember { mutableStateListOf<UserAccount>() }
+    var showSignupPage by remember { mutableStateOf(false)}
+    var showLoginPage by remember { mutableStateOf(false)}
+
+
+    Column(
+        modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("HOLA !", style = MaterialTheme.typography.headlineMedium)
+
+        Spacer(Modifier.height(64.dp))
+
+        //Languages========================================
+        Button(
+            onClick = {
+                // TODO (Week 9): launch your game Activity for a result.
+            },
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("LANGUAGES")
+        }
+
+        Spacer(Modifier.height(32.dp))
+
+
+        //sign up ================================================
+        Button(
+            onClick = { showSignupPage = true },
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("SIGNUP")
+        }
+
+        Spacer(Modifier.height(32.dp))
+
+
+        //Log in======================================================
+        Button(
+            onClick = { showLoginPage = true },
+            modifier = Modifier.fillMaxWidth().height(56.dp)
+        ) {
+            Text("LOGIN")
+        }
+
+        Spacer(Modifier.height(15.dp))
+
+        Counter()
+    }
+
+    if (showSignupPage) {
+        SignupScreen(
+            accounts = accounts,
+            onSignupSuccess = { signedUpName ->
+                showSignupPage = false
+            },
+            onClose = { showSignupPage = false }
+        )
+    }
+
+//    if (showLoginPage) {
+//        LogInScreen(
+//            accounts = accounts,
+//            onLoginSuccess = { loggedInName ->
+//                statusMessage = "Welcome back, $loggedInName!"
+//                showLoginPage = false
+//            },
+//            onClose = { showLoginPage = false }
+//        )
+//    }
+}
+
+
+@Composable
+private fun Placeholder(label: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(label, style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            "Replace this with your own content.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+
+@Composable
+fun Counter() {
+    Column{
+        Spacer(Modifier.height(45.dp))
+        var count by remember { mutableStateOf(0) }
+        Button(onClick = { count++ }) {
+            Text("Tapped $count times")
+        }
+    }
+
+}
+
+@Composable
+fun SignupScreen(
+    accounts: SnapshotStateList<UserAccount>,
+    onSignupSuccess: (String) -> Unit,
+    onClose: () -> Unit
+) {
+    var name by rememberSaveable() { mutableStateOf("") }
+    var password by rememberSaveable { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf("") }
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(400.dp)
+                .background(color = Color.LightGray)
+                .padding(12.dp),
+            contentAlignment = Alignment.Center
+        ){
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Name: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = {
+                        password = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Password: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                if (errorMessage.isNotEmpty()) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error)
+                }
+
+                Button(
+                    onClick = {
+                        if (name.isBlank() || password.isBlank()) {
+                            errorMessage = "Please enter both name and password."
+                        } else if (accounts.any { it.name == name }) {
+                            errorMessage = "That name is already taken."
+                        } else {
+                            accounts.add(UserAccount(name = name, password = password))
+                            onSignupSuccess(name)
+                        }
+                    }
+                ) {
+                    Text("Create Account")
+                }
+
+                // Button inside/below to close the box
+                Button(onClick = onClose) {
+                    Text("Close")
+                }
+            }
+        }
+    }
+}
+
+
+//@Composable
+//fun LogInScreen(
+//    accounts: SnapshotStateList<UserAccount>,
+//    onLoginSuccess: (String) -> Unit,
+//    onClose: () -> Unit
+//) {
+//    var name by remember { mutableStateOf("") }
+//    var password by remember { mutableStateOf("") }
+//    var errorMessage by remember { mutableStateOf("") }
+//
+//    Dialog(
+//        onDismissRequest = onClose,
+//        properties = DialogProperties(usePlatformDefaultWidth = false)
+//    ) {
+//        Box(
+//            modifier = Modifier
+//                .size(400.dp)
+//                .background(color = Color.LightGray)
+//                .padding(12.dp),
+//            contentAlignment = Alignment.Center
+//        ){
+//            Column(
+//                horizontalAlignment = Alignment.CenterHorizontally,
+//                verticalArrangement = Arrangement.spacedBy(12.dp)
+//            ) {
+//                OutlinedTextField(
+//                    value = name,
+//                    onValueChange = {
+//                        name = it
+//                        errorMessage = ""
+//                    },
+//                    label = { Text("Name: ") },
+//                    singleLine = true,
+//                    modifier = Modifier.fillMaxWidth()
+//                )
+//
+//                OutlinedTextField(
+//                    value = password,
+//                    onValueChange = {
+//                        password = it
+//                        errorMessage = ""
+//                    },
+//                    label = { Text("Password: ") },
+//                    singleLine = true,
+//                    modifier = Modifier.fillMaxWidth()
+//                )
+//
+//                // Button inside/below to close the box
+//                Button(onClick = onClose) {
+//                    Text("Close")
+//                }
+//            }
+//        }
+//    }
+//}
