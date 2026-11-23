@@ -23,22 +23,59 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.unit.Dp
+
 
 @Composable
 @Preview
 fun Page5(modifier: Modifier = Modifier) {
-    Column( modifier = Modifier
-        .fillMaxSize()
-        .padding(10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ){
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(10.dp)
+    ) {
+        // Parent Box: stacks its children and sets the 200.dp card height
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight()
-                .background(
-                    Color.Gray,
-                    RoundedCornerShape(5)
-                )
-        )
-}   }
+
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Color.Gray,
+                        RoundedCornerShape(5)
+                    )
+            )
+
+            Box(
+                modifier = Modifier
+                    .padding(top = 15.dp)
+                    .fillMaxWidth(0.8f)
+                    .fillMaxHeight(0.3f)
+                    .align(Alignment.TopCenter)
+                    .background(Color.DarkGray,RoundedCornerShape(5))
+            )
+
+            Box(
+                modifier = Modifier
+                    //.padding(top = .dp)
+                    .fillMaxWidth(0.8f)
+                    .fillMaxHeight(0.3f)
+                    .align(Alignment.Center)
+                    .background(Color.DarkGray,RoundedCornerShape(5))
+            )
+            Box(
+                modifier = Modifier
+                    //.padding(top = .dp)
+                    .fillMaxWidth(0.8f)
+                    .fillMaxHeight(0.3f)
+                    .align(Alignment.BottomCenter)
+                    .background(Color.DarkGray,RoundedCornerShape(5))
+            )
+
+        }
+    }
+}

@@ -26,6 +26,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 @Composable
 @Preview
 fun Page2(modifier: Modifier = Modifier) {
@@ -46,7 +48,6 @@ fun Page2(modifier: Modifier = Modifier) {
                     RoundedCornerShape(50)
                 )
         )
-
         Spacer(modifier = Modifier.height(20.dp))
         Column(
             modifier = Modifier
@@ -63,21 +64,74 @@ fun Page2(modifier: Modifier = Modifier) {
                         .height(300.dp)
                         .background(
                             Color(
-                                red = darkness.coerceAtLeast(40) / 255f,
-                                green = darkness.coerceAtLeast(40) / 255f,
-                                blue = darkness.coerceAtLeast(40) / 255f
+                                red = darkness.coerceAtMost(255) / 255f,
+                                green = darkness.coerceAtMost(255) / 255f,
+                                blue = darkness.coerceAtMost(255) / 255f
                             )
                         )
-                ){
-                    Button(
-                        onClick = {
-                            println("Button ${index + 1} clicked")
-                        }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize(),
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Click Me ${index + 1}")
+                        if (index % 2 == 0) {
+                            Column(
+                                modifier = Modifier.fillMaxHeight(),
+                                verticalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Button(onClick = {
+                                    println("Button 1 clicked")
+                                }) {
+                                    Text("Button 1")
+                                }
+
+                                Button(onClick = {
+                                    println("Button 3 clicked")
+                                }) {
+                                    Text("Button 3")
+                                }
+                            }
+                            Column(
+                                modifier = Modifier.fillMaxHeight(),
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                Button(onClick = {
+                                    println("Button 2 clicked")
+                                }) {
+                                    Text("Button 2")
+                                }
+                            }
+                        } else {
+                            Column(
+                                modifier = Modifier.fillMaxHeight(),
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                Button(onClick = {
+                                    println("Button 2 clicked")
+                                }) {
+                                    Text("Button 2")
+                                }
+                            }
+                            // RIGHT: Button 1 (top) and Button 3 (bottom)
+                            Column(
+                                modifier = Modifier.fillMaxHeight(),
+                                verticalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Button(onClick = {
+                                    println("Button 1 clicked")
+                                }) {
+                                    Text("Button 1")
+                                }
+                                Button(onClick = {
+                                    println("Button 3 clicked")
+                                }) {
+                                    Text("Button 3")
+                                }
+                            }
+                        }
                     }
                 }
-
             }
         }
     }
