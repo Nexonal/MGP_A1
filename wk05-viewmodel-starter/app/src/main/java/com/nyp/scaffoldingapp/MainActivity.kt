@@ -23,8 +23,7 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
     PAGE2("Page 2", R.drawable.ic_email),
     PAGE3("Page 3", R.drawable.ic_list),
     PAGE4("Page 4", R.drawable.ic_star),
-
-    PAGE5("Page 4", R.drawable.ic_star)
+    PAGE5("Page 5", R.drawable.ic_star)
 }
 
 class MainActivity : ComponentActivity() {
@@ -72,7 +71,7 @@ fun AppScaffold() {
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
                 Tab.PAGE2 -> Page2()
-                Tab.PAGE3 -> UserScreen()
+                Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> Page4()
                 Tab.PAGE5 -> Page5()
             }
