@@ -1,12 +1,12 @@
-#Tue Nov 24 09:24:35 SGT 2026
-base.0=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
-base.1=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-base.2=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\15\\classes.dex
-base.3=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
-base.4=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
-base.5=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
-base.6=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
-base.7=C\:\\Users\\Brayd\\Downloads\\test\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
+#Tue Nov 24 10:11:02 SGT 2026
+base.0=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.2=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\15\\classes.dex
+base.3=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
+base.4=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\7\\classes.dex
+base.5=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\global_synthetics_dex\\debug\\generateDebugGlobalSynthetics\\classes.dex
+base.6=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes2.dex
+base.7=C\:\\Users\\Triston\\Documents\\Mobile game programming - Copy\\MGP_A1\\wk05-viewmodel-starter\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes3.dex
 path.0=classes.dex
 path.1=0/classes.dex
 path.2=15/classes.dex
