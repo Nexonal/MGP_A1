@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.nyp.scaffoldingapp.Tab
 
 data class UserAccount(
     val name: String,
@@ -88,16 +89,16 @@ fun Page1(modifier: Modifier = Modifier) {
         )
     }
 
-//    if (showLoginPage) {
-//        LogInScreen(
-//            accounts = accounts,
-//            onLoginSuccess = { loggedInName ->
+    if (showLoginPage) {
+        LogInScreen(
+            accounts = accounts,
+            onLoginSuccess = { loggedInName ->
 //                statusMessage = "Welcome back, $loggedInName!"
-//                showLoginPage = false
-//            },
-//            onClose = { showLoginPage = false }
-//        )
-//    }
+                showLoginPage = false
+            },
+            onClose = { showLoginPage = false }
+        )
+    }
 }
 
 
@@ -207,58 +208,76 @@ fun SignupScreen(
 }
 
 
-//@Composable
-//fun LogInScreen(
-//    accounts: SnapshotStateList<UserAccount>,
-//    onLoginSuccess: (String) -> Unit,
-//    onClose: () -> Unit
-//) {
-//    var name by remember { mutableStateOf("") }
-//    var password by remember { mutableStateOf("") }
-//    var errorMessage by remember { mutableStateOf("") }
-//
-//    Dialog(
-//        onDismissRequest = onClose,
-//        properties = DialogProperties(usePlatformDefaultWidth = false)
-//    ) {
-//        Box(
-//            modifier = Modifier
-//                .size(400.dp)
-//                .background(color = Color.LightGray)
-//                .padding(12.dp),
-//            contentAlignment = Alignment.Center
-//        ){
-//            Column(
-//                horizontalAlignment = Alignment.CenterHorizontally,
-//                verticalArrangement = Arrangement.spacedBy(12.dp)
-//            ) {
-//                OutlinedTextField(
-//                    value = name,
-//                    onValueChange = {
-//                        name = it
-//                        errorMessage = ""
-//                    },
-//                    label = { Text("Name: ") },
-//                    singleLine = true,
-//                    modifier = Modifier.fillMaxWidth()
-//                )
-//
-//                OutlinedTextField(
-//                    value = password,
-//                    onValueChange = {
-//                        password = it
-//                        errorMessage = ""
-//                    },
-//                    label = { Text("Password: ") },
-//                    singleLine = true,
-//                    modifier = Modifier.fillMaxWidth()
-//                )
-//
-//                // Button inside/below to close the box
-//                Button(onClick = onClose) {
-//                    Text("Close")
-//                }
-//            }
-//        }
-//    }
-//}
+@Composable
+fun LogInScreen(
+    accounts: SnapshotStateList<UserAccount>,
+    onLoginSuccess: (String) -> Unit,
+    onClose: () -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf("") }
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(400.dp)
+                .background(color = Color.LightGray)
+                .padding(12.dp),
+            contentAlignment = Alignment.Center
+        ){
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Name: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = password,
+                    onValueChange = {
+                        password = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Password: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                if (errorMessage.isNotEmpty()) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error)
+                }
+
+                Button(
+                    onClick = {
+                        val matchedAccount = accounts.find {
+                            it.name == name && it.password == password
+                        }
+                        if (matchedAccount != null) {
+                            onLoginSuccess(matchedAccount.name)
+                        } else {
+                            errorMessage = "Invalid name or password."
+                        }
+                    }
+                ) {
+                    Text("Log In")
+                }
+
+                Button(onClick = onClose) {
+                    Text("Close")
+                }
+            }
+        }
+    }
+}
