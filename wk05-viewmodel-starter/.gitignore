@@ -49,6 +49,7 @@ local.properties
 .cxx/
 .externalNativeBuild/
 
+
 # Android generated files
 captures/
 output-metadata.json
