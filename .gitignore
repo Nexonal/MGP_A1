@@ -1,0 +1,86 @@
+
+# ==============================
+# Unity
+# ==============================
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Unity generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity Crash Reports
+sysinfo.txt
+
+# Unity Asset Store Tools
+[Aa]ssets/AssetStoreTools*
+
+# ==============================
+# Android Studio / Gradle
+# ==============================
+
+.gradle/
+.idea/
+build/
+**/build/
+local.properties
+*.iml
+*.hprof
+.cxx/
+.externalNativeBuild/
+
+# Android generated files
+captures/
+output-metadata.json
+
+# ==============================
+# Visual Studio / VS Code
+# ==============================
+
+.vscode/
+.vs/
+*.code-workspace
+
+# ==============================
+# Operating System
+# ==============================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Logs
+# ==============================
+
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ==============================
+# Environment / Secrets
+# ==============================
+
+.env
+.env.*
+!.env.example
