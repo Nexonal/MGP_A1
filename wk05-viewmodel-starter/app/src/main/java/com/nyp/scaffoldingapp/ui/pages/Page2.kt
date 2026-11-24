@@ -28,9 +28,22 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.SnapshotStateList
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+
 @Composable
 @Preview
 fun Page2(modifier: Modifier = Modifier) {
+
+    var ShowLessonPage by remember { mutableStateOf(false)}
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -81,13 +94,13 @@ fun Page2(modifier: Modifier = Modifier) {
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Button(onClick = {
-                                    println("Button 1 clicked")
+                                    ShowLessonPage = true
                                 }) {
                                     Text("Button 1")
                                 }
 
                                 Button(onClick = {
-                                    println("Button 3 clicked")
+                                    ShowLessonPage = true
                                 }) {
                                     Text("Button 3")
                                 }
@@ -97,7 +110,7 @@ fun Page2(modifier: Modifier = Modifier) {
                                 verticalArrangement = Arrangement.Center
                             ) {
                                 Button(onClick = {
-                                    println("Button 2 clicked")
+                                    ShowLessonPage = true
                                 }) {
                                     Text("Button 2")
                                 }
@@ -108,7 +121,7 @@ fun Page2(modifier: Modifier = Modifier) {
                                 verticalArrangement = Arrangement.Center
                             ) {
                                 Button(onClick = {
-                                    println("Button 2 clicked")
+                                    ShowLessonPage = true
                                 }) {
                                     Text("Button 2")
                                 }
@@ -119,18 +132,56 @@ fun Page2(modifier: Modifier = Modifier) {
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Button(onClick = {
-                                    println("Button 1 clicked")
+                                    ShowLessonPage = true
                                 }) {
                                     Text("Button 1")
                                 }
-                                Button(onClick = {
-                                    println("Button 3 clicked")
-                                }) {
-                                    Text("Button 3")
+                                Button(onClick = { ShowLessonPage = true }){
+
                                 }
                             }
                         }
                     }
+                }
+            }
+        }
+        if (ShowLessonPage) {
+            LessonPopUp(
+
+                onClose = { ShowLessonPage = false }
+            )
+        }
+    }
+}
+
+
+@Composable
+fun LessonPopUp(
+
+    onClose: () -> Unit
+) {
+
+
+    Dialog(
+        onDismissRequest = onClose,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(400.dp)
+                .background(color = Color.LightGray)
+                .padding(12.dp),
+            contentAlignment = Alignment.Center
+        ){
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+
+
+                // Button inside/below to close the box
+                Button(onClick = onClose) {
+                    Text("Close")
                 }
             }
         }
