@@ -63,7 +63,8 @@ class UserViewModel : ViewModel() {
                 throw e
             } catch (e: Exception) {
                 _state.value = UiState.Failed(
-                    "Unable to create user."
+                    "Unable to create user: ${e.message}"
+
                 )
             }
         }

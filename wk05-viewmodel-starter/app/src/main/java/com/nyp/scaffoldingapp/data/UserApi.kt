@@ -16,6 +16,9 @@ import java.net.URL
  */
 object UserApi {
     private const val ENDPOINT = "https://c5gkcn.mockapi.dog/"
+    private const val USERS_ENDPOINT = ENDPOINT
+
+
     private const val TIMEOUT_MS = 10_000
     suspend fun fetchUser(): User = withContext(Dispatchers.IO) {
         val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
@@ -32,7 +35,7 @@ object UserApi {
     }
     suspend fun updateUser(user: User): User = withContext(Dispatchers.IO) {
 
-        val updateUrl = "$ENDPOINT/users/${user.id}"
+        val updateUrl = USERS_ENDPOINT
 
         val connection =
             (URL(updateUrl).openConnection() as HttpURLConnection).apply {
@@ -107,7 +110,7 @@ object UserApi {
     suspend fun createUser(user: User): User = withContext(Dispatchers.IO) {
 
         val connection =
-            (URL("${ENDPOINT}users").openConnection() as HttpURLConnection).apply {
+            (URL(USERS_ENDPOINT).openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 connectTimeout = TIMEOUT_MS
                 readTimeout = TIMEOUT_MS
@@ -125,6 +128,8 @@ object UserApi {
                 put("Credits", user.Credits)
                 put("date_joined", user.date_joined)
                 put("experience", user.experience)
+                put("password", user.password)
+
 
                 val languageArray = JSONArray()
 
@@ -194,7 +199,7 @@ private fun parse(body: String): User {
     return User(
         id = json.getInt("id"),
         name = json.getString("name"),
-        password = json.getString("password"),
+        password = json.optString("password", ""),
         country = json.getString("country"),
         languagelist = languageList,
         Streak = json.getInt("Streak"),
