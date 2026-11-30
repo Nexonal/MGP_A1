@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import com.nyp.scaffoldingapp.data.UiState
+import com.nyp.scaffoldingapp.data.User
 
 class UserViewModel : ViewModel() {
 
@@ -31,6 +32,22 @@ class UserViewModel : ViewModel() {
             } catch (e: Exception) {
                 _state.value = UiState.Failed(
                     "Unable to load your profile. Please try again."
+                )
+            }
+        }
+    }
+    fun updateUser(user: User) {
+        viewModelScope.launch {
+            try {
+                val updatedUser = UserApi.updateUser(user)
+
+                _state.value = UiState.Ready(updatedUser)
+
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.value = UiState.Failed(
+                    "Unable to update your profile."
                 )
             }
         }
