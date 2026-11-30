@@ -83,7 +83,7 @@ fun AppScaffold() {
                         }
 
                         is UiState.Ready -> {
-                            Page1(user = current.user)
+                            Page1(user = current.user, userViewModel)
                         }
 
                         is UiState.Failed -> {

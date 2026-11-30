@@ -27,7 +27,7 @@ import com.nyp.scaffoldingapp.data.User
 
 
 @Composable
-fun Page1(user: User, modifier: Modifier = Modifier) {
+fun Page1(user: User, userViewModel: UserViewModel ,modifier: Modifier = Modifier) {
     val accounts = remember { mutableStateListOf<User>() }
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
@@ -69,6 +69,7 @@ fun Page1(user: User, modifier: Modifier = Modifier) {
     if (showSignupPage) {
         SignupScreen(
             accounts = accounts,
+            userViewModel = userViewModel,
             onSignupSuccess = { signedUpName ->
                 showSignupPage = false
             },
@@ -122,6 +123,7 @@ fun Counter() {
 @Composable
 fun SignupScreen(
     accounts: SnapshotStateList<User>,
+    userViewModel: UserViewModel,
     onSignupSuccess: (String) -> Unit,
     onClose: () -> Unit
 ) {
@@ -200,8 +202,8 @@ fun SignupScreen(
                                 experience = 0)
 
                             onSignupSuccess(name)
+                            userViewModel.createUser(newUser)
                         }
-                        UserViewModel.createUser()
                     }
                 ) {
                     Text("Create Account")
