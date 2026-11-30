@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.nyp.scaffoldingapp.data.Languages
 import com.nyp.scaffoldingapp.data.UserApi
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import com.nyp.scaffoldingapp.data.User
@@ -130,7 +131,7 @@ fun SignupScreen(
     var name by rememberSaveable() { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var country by rememberSaveable { mutableStateOf("") }
-    var languages by rememberSaveable { mutableStateOf("") }
+    var language by rememberSaveable { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf("") }
 
     Dialog(
@@ -181,6 +182,17 @@ fun SignupScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                OutlinedTextField(
+                    value = language,
+                    onValueChange = {
+                        language = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Language: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 if (errorMessage.isNotEmpty()) {
                     Text(errorMessage, color = MaterialTheme.colorScheme.error)
                 }
@@ -196,7 +208,9 @@ fun SignupScreen(
                                 id = 0, name = name,
                                 password = password,
                                 country = country,
-                                languagelist = listOf(),
+                                languagelist = listOf(
+                                    Languages(languageName = language, proficiency = 0)
+                                ),
                                 Streak = 0, Credits = 0,
                                 date_joined = " ",
                                 experience = 0)

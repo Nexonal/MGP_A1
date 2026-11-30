@@ -179,32 +179,35 @@ private fun parse(body: String): User {
     val json = JSONObject(body)
 
     // Parse the language list
-    val languageArray = json.getJSONArray("languagelist")
+    val languageArray = json.optJSONArray("languagelist")
 
     val languageList = mutableListOf<Languages>()
 
-    for (i in 0 until languageArray.length()) {
+    if (languageArray != null) {
+        for (i in 0 until languageArray.length()) {
 
-        val languageObject = languageArray.getJSONObject(i)
+            val languageObject = languageArray.optJSONObject(i)
 
-        languageList.add(
-            Languages(
-                languageName = languageObject.getString("languageName"),
-                proficiency = languageObject.getInt("proficiency")
+            languageList.add(
+                Languages(
+                    languageName = languageObject.optString("languageName"),
+                    proficiency = languageObject.optInt("proficiency")
+                )
             )
-        )
+        }
     }
+
 
     // Return User object
     return User(
-        id = json.getInt("id"),
-        name = json.getString("name"),
+        id = json.optInt("id", 0),
+        name = json.optString("name", ""),
         password = json.optString("password", ""),
-        country = json.getString("country"),
+        country = json.optString("country", ""),
         languagelist = languageList,
-        Streak = json.getInt("Streak"),
-        Credits = json.getInt("Credits"),
-        date_joined = json.getString("date_joined"),
-        experience = json.getInt("experience")
+        Streak = json.optInt("Streak", 0),
+        Credits = json.optInt("Credits", 0),
+        date_joined = json.optString("date_joined", " "),
+        experience = json.optInt("experience", 0)
     )
 }
