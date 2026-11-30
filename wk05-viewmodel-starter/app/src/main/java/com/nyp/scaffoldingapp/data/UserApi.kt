@@ -54,7 +54,6 @@ private fun parse(body: String): User {
         name = json.getString("name"),
         password = json.getString("password"),
         country = json.getString("country"),
-        languages = json.getString("languages"),
         languagelist = languageList,
         Streak = json.getInt("Streak"),
         Credits = json.getInt("Credits"),

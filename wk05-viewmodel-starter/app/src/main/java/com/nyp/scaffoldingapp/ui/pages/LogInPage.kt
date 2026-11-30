@@ -22,15 +22,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.nyp.scaffoldingapp.Tab
+import com.nyp.scaffoldingapp.data.User
 
-data class UserAccount(
-    val name: String,
-    val password: String
-)
-@Preview
 @Composable
-fun Page1(modifier: Modifier = Modifier) {
-    val accounts = remember { mutableStateListOf<UserAccount>() }
+fun Page1(user: User, modifier: Modifier = Modifier) {
+    val accounts = remember { mutableStateListOf<User>() }
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
 
@@ -43,19 +39,6 @@ fun Page1(modifier: Modifier = Modifier) {
         Text("HOLA !", style = MaterialTheme.typography.headlineMedium)
 
         Spacer(Modifier.height(64.dp))
-
-        //Languages========================================
-        Button(
-            onClick = {
-                // TODO (Week 9): launch your game Activity for a result.
-            },
-            modifier = Modifier.fillMaxWidth().height(56.dp)
-        ) {
-            Text("LANGUAGES")
-        }
-
-        Spacer(Modifier.height(32.dp))
-
 
         //sign up ================================================
         Button(
@@ -136,12 +119,14 @@ fun Counter() {
 
 @Composable
 fun SignupScreen(
-    accounts: SnapshotStateList<UserAccount>,
+    accounts: SnapshotStateList<User>,
     onSignupSuccess: (String) -> Unit,
     onClose: () -> Unit
 ) {
     var name by rememberSaveable() { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
+    var country by rememberSaveable { mutableStateOf("") }
+    var languages by rememberSaveable { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf("") }
 
     Dialog(
@@ -181,6 +166,17 @@ fun SignupScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
+                OutlinedTextField(
+                    value = country,
+                    onValueChange = {
+                        country = it
+                        errorMessage = ""
+                    },
+                    label = { Text("Country: ") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 if (errorMessage.isNotEmpty()) {
                     Text(errorMessage, color = MaterialTheme.colorScheme.error)
                 }
@@ -192,7 +188,14 @@ fun SignupScreen(
                         } else if (accounts.any { it.name == name }) {
                             errorMessage = "That name is already taken."
                         } else {
-                            accounts.add(UserAccount(name = name, password = password))
+                            accounts.add(User(
+                                id = 0, name = name,
+                                password = password,
+                                country = country,
+                                languagelist = listOf(),
+                                Streak = 0, Credits = 0,
+                                date_joined = " ",
+                                experience = 0))
                             onSignupSuccess(name)
                         }
                     }
@@ -212,7 +215,7 @@ fun SignupScreen(
 
 @Composable
 fun LogInScreen(
-    accounts: SnapshotStateList<UserAccount>,
+    accounts: SnapshotStateList<User>,
     onLoginSuccess: (String) -> Unit,
     onClose: () -> Unit
 ) {

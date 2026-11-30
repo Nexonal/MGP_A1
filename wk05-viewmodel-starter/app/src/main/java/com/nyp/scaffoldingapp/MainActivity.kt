@@ -74,7 +74,33 @@ fun AppScaffold() {
         // the navigation bar.
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
-                Tab.PAGE1 -> Page1()
+                Tab.PAGE1 -> {
+
+                    when (val current = state) {
+
+                        is UiState.Loading -> {
+                            CircularProgressIndicator()
+                        }
+
+                        is UiState.Ready -> {
+                            Page1(user = current.user)
+                        }
+
+                        is UiState.Failed -> {
+                            Column {
+                                Text("Error: ${current.message}")
+
+                                Button(
+                                    onClick = {
+                                        userViewModel.load()
+                                    }
+                                ) {
+                                    Text("Try Again")
+                                }
+                            }
+                        }
+                    }
+                }
                 Tab.PAGE2 -> {
 
                     when (val current = state) {

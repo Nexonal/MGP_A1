@@ -6,7 +6,6 @@ data class User(
     val name: String,
     val password: String,
     val country: String,
-    val languages: String,
     val languagelist: List<Languages>,
     val Streak: Int,
     val Credits: Int,
