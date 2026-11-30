@@ -11,24 +11,54 @@ import java.net.URL
  * The ViewModel calls fetchUser(); it never sees a URL or a connection.
  */
 object UserApi {
-
-    // Replace with your own endpoint later, e.g. one you made on mockapi.dog
-    private const val ENDPOINT = "https://jsonplaceholder.typicode.com/users/1"
+    private const val ENDPOINT = "https://c5gkcn.mockapi.dog/"
     private const val TIMEOUT_MS = 10_000
-
-    // Main-safe: switches to the IO thread itself, so it can be called from anywhere.
     suspend fun fetchUser(): User = withContext(Dispatchers.IO) {
-        // TODO 1: open an HttpURLConnection to ENDPOINT.
-        //         Set requestMethod to "GET", and connectTimeout / readTimeout to TIMEOUT_MS.
-        // TODO 2: read connection.inputStream as text.
-        //         Call connection.disconnect() in a finally block.
-        // TODO 3: return parse(body)
-        error("TODO 1–3: fetchUser() is not written yet")
+        val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
+            requestMethod = "GET"
+            connectTimeout = TIMEOUT_MS
+            readTimeout = TIMEOUT_MS
+        }
+        try {
+            val body = connection.inputStream.bufferedReader().use { it.readText() }
+            parse(body)
+        } finally {
+            connection.disconnect()
+        }
+    }
+}
+private fun parse(body: String): User {
+
+    val json = JSONObject(body)
+
+    // Parse the language list
+    val languageArray = json.getJSONArray("languagelist")
+
+    val languageList = mutableListOf<Languages>()
+
+    for (i in 0 until languageArray.length()) {
+
+        val languageObject = languageArray.getJSONObject(i)
+
+        languageList.add(
+            Languages(
+                languageName = languageObject.getString("languageName"),
+                proficiency = languageObject.getInt("proficiency")
+            )
+        )
     }
 
-    private fun parse(body: String): User {
-        // TODO 4: turn the text into a User with JSONObject(body).
-        //         Read "id", "name", "email", and "city" from inside "address".
-        error("TODO 4: parse() is not written yet")
-    }
+    // Return User object
+    return User(
+        id = json.getInt("id"),
+        name = json.getString("name"),
+        password = json.getString("password"),
+        country = json.getString("country"),
+        languages = json.getString("languages"),
+        languagelist = languageList,
+        Streak = json.getInt("Streak"),
+        Credits = json.getInt("Credits"),
+        date_joined = json.getString("date_joined"),
+        experience = json.getInt("experience")
+    )
 }
