@@ -17,6 +17,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -26,6 +27,7 @@ data class UserAccount(
     val name: String,
     val password: String
 )
+@Preview
 @Composable
 fun Page1(modifier: Modifier = Modifier) {
     val accounts = remember { mutableStateListOf<UserAccount>() }

@@ -28,9 +28,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import com.nyp.scaffoldingapp.data.User
 @Composable
-@Preview
-fun Page2(modifier: Modifier = Modifier) {
+//@Preview
+fun Page2(user: User,modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -39,6 +40,20 @@ fun Page2(modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     )
     {
+        Text(
+            text = user.name,
+            style = MaterialTheme.typography.titleLarge,
+            color = Color.Black
+        )
+
+        Text(
+            text = user.country,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.Black
+        )
+
+
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()

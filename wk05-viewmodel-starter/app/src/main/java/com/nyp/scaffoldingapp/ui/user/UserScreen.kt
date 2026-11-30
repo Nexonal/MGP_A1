@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.User
+import com.nyp.scaffoldingapp.data.UiState
 
 @Composable
 fun UserScreen(
@@ -39,8 +40,9 @@ fun UserScreen(
 
 @Composable
 private fun Skeleton() {
-    // TODO 10: show grey blocks in the shape of the content, not a spinner.
-    //          See the "skeleton" slide: Box + height + fillMaxWidth + background.
+    Box(Modifier.height(20.dp).fillMaxWidth(0.6f)
+        .background(MaterialTheme.colorScheme.surfaceVariant))
+
     Text("Loading…")
 }
 

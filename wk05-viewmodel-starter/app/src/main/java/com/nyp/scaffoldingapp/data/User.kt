@@ -13,3 +13,7 @@ data class User(
     val date_joined: String,
     val experience: Int
 )
+data class Languages(
+    val languageName: String,
+    val proficiency: Int
+)

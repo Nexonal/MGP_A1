@@ -10,10 +10,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.lifecycle.ViewModel
 import com.nyp.scaffoldingapp.ui.pages.*
 import com.nyp.scaffoldingapp.ui.theme.ScaffoldingTheme
 import com.nyp.scaffoldingapp.ui.user.UserScreen
-
+import com.nyp.scaffoldingapp.ui.user.UserViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nyp.scaffoldingapp.data.UiState
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
@@ -39,6 +42,8 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AppScaffold() {
+    val userViewModel: UserViewModel = viewModel()
+    val state by userViewModel.state.collectAsState()
     // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
 
@@ -70,7 +75,33 @@ fun AppScaffold() {
         Box(Modifier.padding(padding).fillMaxSize()) {
             when (selectedTab) {
                 Tab.PAGE1 -> Page1()
-                Tab.PAGE2 -> Page2()
+                Tab.PAGE2 -> {
+
+                    when (val current = state) {
+
+                        is UiState.Loading -> {
+                            CircularProgressIndicator()
+                        }
+
+                        is UiState.Ready -> {
+                            Page2(user = current.user)
+                        }
+
+                        is UiState.Failed -> {
+                            Column {
+                                Text("Error: ${current.message}")
+
+                                Button(
+                                    onClick = {
+                                        userViewModel.load()
+                                    }
+                                ) {
+                                    Text("Try Again")
+                                }
+                            }
+                        }
+                    }
+                }
                 Tab.PAGE3 -> Page3()
                 Tab.PAGE4 -> Page4()
                 Tab.PAGE5 -> Page5()
