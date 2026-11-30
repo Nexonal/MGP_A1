@@ -21,8 +21,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.nyp.scaffoldingapp.Tab
+import com.nyp.scaffoldingapp.data.UserApi
+import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import com.nyp.scaffoldingapp.data.User
+
 
 @Composable
 fun Page1(user: User, modifier: Modifier = Modifier) {
@@ -188,16 +190,18 @@ fun SignupScreen(
                         } else if (accounts.any { it.name == name }) {
                             errorMessage = "That name is already taken."
                         } else {
-                            accounts.add(User(
+                            val newUser = User(
                                 id = 0, name = name,
                                 password = password,
                                 country = country,
                                 languagelist = listOf(),
                                 Streak = 0, Credits = 0,
                                 date_joined = " ",
-                                experience = 0))
+                                experience = 0)
+
                             onSignupSuccess(name)
                         }
+                        UserViewModel.createUser()
                     }
                 ) {
                     Text("Create Account")
