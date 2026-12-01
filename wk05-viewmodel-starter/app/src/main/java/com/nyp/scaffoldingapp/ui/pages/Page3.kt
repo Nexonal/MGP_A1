@@ -22,9 +22,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.text.style.TextAlign
+import com.nyp.scaffoldingapp.data.User
+
 @Composable
-@Preview
-fun Page3(modifier: Modifier = Modifier) {
+
+fun Page3(user: User,modifier: Modifier = Modifier) {
+    val number = user.Streak
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -34,12 +38,29 @@ fun Page3(modifier: Modifier = Modifier) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(300.dp)
+                .height(200.dp)
                 .background(
-                    Color.Gray,
-                    RoundedCornerShape(10)
+                    Color.Gray
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Text(
+                    text = user.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
                 )
-        )
+
+                Text(
+                    text = user.country,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Black
+                )
+            }
+        }
+
         Spacer(modifier = Modifier.height(15.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -54,15 +75,27 @@ fun Page3(modifier: Modifier = Modifier) {
                         RoundedCornerShape(20.dp)
                     )
             )
+
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .height(450.dp)
+
                     .background(
                         Color.DarkGray,
                         RoundedCornerShape(20.dp)
                     )
+
             )
+            {
+                Text(
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    text = number.toString(),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
+                )
+            }
         }
     }
 }

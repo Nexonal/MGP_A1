@@ -40,20 +40,6 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     )
     {
-        Text(
-            text = user.name,
-            style = MaterialTheme.typography.titleLarge,
-            color = Color.Black
-        )
-
-        Text(
-            text = user.country,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.Black
-        )
-
-
-
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,8 +47,27 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                 .background(
                     Color.Gray,
                     RoundedCornerShape(50)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Text(
+                    text = user.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
                 )
-        )
+
+                Text(
+                    text = user.country,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Black
+                )
+            }
+        }
+
+
         Spacer(modifier = Modifier.height(20.dp))
         Column(
             modifier = Modifier

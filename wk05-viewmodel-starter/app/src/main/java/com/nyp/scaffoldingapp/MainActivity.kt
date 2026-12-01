@@ -128,7 +128,33 @@ fun AppScaffold() {
                         }
                     }
                 }
-                Tab.PAGE3 -> Page3()
+                Tab.PAGE3 -> {
+
+                    when (val current = state) {
+
+                        is UiState.Loading -> {
+                            CircularProgressIndicator()
+                        }
+
+                        is UiState.Ready -> {
+                            Page3(user = current.user)
+                        }
+
+                        is UiState.Failed -> {
+                            Column {
+                                Text("Error: ${current.message}")
+
+                                Button(
+                                    onClick = {
+                                        userViewModel.load()
+                                    }
+                                ) {
+                                    Text("Try Again")
+                                }
+                            }
+                        }
+                    }
+                }
                 Tab.PAGE4 -> Page4()
                 Tab.PAGE5 -> Page5()
             }
