@@ -62,10 +62,6 @@ fun Page1(user: User, userViewModel: UserViewModel , onLoginSuccess: (String) ->
         ) {
             Text("LOGIN")
         }
-
-        Spacer(Modifier.height(15.dp))
-
-        Counter()
     }
 
     if (showSignupPage) {
@@ -112,17 +108,17 @@ private fun Placeholder(label: String, modifier: Modifier = Modifier) {
 }
 
 
-@Composable
-fun Counter() {
-    Column{
-        Spacer(Modifier.height(45.dp))
-        var count by remember { mutableStateOf(0) }
-        Button(onClick = { count++ }) {
-            Text("Tapped $count times")
-        }
-    }
-
-}
+//@Composable
+//fun Counter() {
+//    Column{
+//        Spacer(Modifier.height(45.dp))
+//        var count by remember { mutableStateOf(0) }
+//        Button(onClick = { count++ }) {
+//            Text("Tapped $count times")
+//        }
+//    }
+//
+//}
 
 @Composable
 fun SignupScreen(
