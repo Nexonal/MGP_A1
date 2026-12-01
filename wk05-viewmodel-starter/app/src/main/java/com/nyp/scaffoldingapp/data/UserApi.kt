@@ -16,7 +16,7 @@ import java.net.URL
  */
 object UserApi {
     private const val ENDPOINT = "https://c5gkcn.mockapi.dog/"
-    private const val USERS_ENDPOINT = ENDPOINT
+    private const val USERS_ENDPOINT = "https://c5gkcn.mockapi.dog/Data"
 
 
     private const val TIMEOUT_MS = 10_000

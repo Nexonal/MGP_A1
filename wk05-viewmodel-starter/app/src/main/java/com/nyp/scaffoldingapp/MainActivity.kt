@@ -50,7 +50,7 @@ fun AppScaffold() {
     Scaffold(
         bottomBar = {
             NavigationBar {
-                Tab.entries.forEach { tab ->
+                Tab.entries.filter { it != Tab.PAGE1 }.forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
@@ -83,7 +83,7 @@ fun AppScaffold() {
                         }
 
                         is UiState.Ready -> {
-                            Page1(user = current.user, userViewModel)
+                            Page1(user = current.user, userViewModel, onLoginSuccess = {selectedTab = Tab.PAGE2})
                         }
 
                         is UiState.Failed -> {

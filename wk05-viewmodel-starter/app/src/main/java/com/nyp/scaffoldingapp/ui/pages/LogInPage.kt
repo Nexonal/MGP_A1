@@ -21,6 +21,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.nyp.scaffoldingapp.Tab
 import com.nyp.scaffoldingapp.data.Languages
 import com.nyp.scaffoldingapp.data.UserApi
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
@@ -28,7 +29,7 @@ import com.nyp.scaffoldingapp.data.User
 
 
 @Composable
-fun Page1(user: User, userViewModel: UserViewModel ,modifier: Modifier = Modifier) {
+fun Page1(user: User, userViewModel: UserViewModel , onLoginSuccess: (String) -> Unit, modifier: Modifier = Modifier) {
     val accounts = remember { mutableStateListOf<User>() }
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
@@ -80,10 +81,12 @@ fun Page1(user: User, userViewModel: UserViewModel ,modifier: Modifier = Modifie
 
     if (showLoginPage) {
         LogInScreen(
+            user = user,
             accounts = accounts,
             onLoginSuccess = { loggedInName ->
 //                statusMessage = "Welcome back, $loggedInName!"
                 showLoginPage = false
+                onLoginSuccess(loggedInName)
             },
             onClose = { showLoginPage = false }
         )
@@ -235,6 +238,7 @@ fun SignupScreen(
 
 @Composable
 fun LogInScreen(
+    user: User,
     accounts: SnapshotStateList<User>,
     onLoginSuccess: (String) -> Unit,
     onClose: () -> Unit
@@ -286,13 +290,15 @@ fun LogInScreen(
 
                 Button(
                     onClick = {
-                        val matchedAccount = accounts.find {
-                            it.name == name && it.password == password
+                        val trimmedName = name.trim()
+                        val matchesApiUser = user.name == trimmedName && user.password == password
+                        val matchedLocalAccount = accounts.find {
+                            it.name == trimmedName && it.password == password
                         }
-                        if (matchedAccount != null) {
-                            onLoginSuccess(matchedAccount.name)
-                        } else {
-                            errorMessage = "Invalid name or password."
+                        when {
+                            matchesApiUser -> onLoginSuccess(user.name)
+                            matchedLocalAccount != null -> onLoginSuccess(matchedLocalAccount.name)
+                            else -> errorMessage = "Invalid name or password."
                         }
                     }
                 ) {
