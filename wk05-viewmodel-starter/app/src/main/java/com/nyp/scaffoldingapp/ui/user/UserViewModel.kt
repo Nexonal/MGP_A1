@@ -52,19 +52,17 @@ class UserViewModel : ViewModel() {
             }
         }
     }
-    fun createUser(user: User) {
+    fun createUser(user: User, onSuccess: () -> Unit) {
         viewModelScope.launch {
             try {
                 val newUser = UserApi.createUser(user)
-
                 _state.value = UiState.Ready(newUser)
-
+                onSuccess()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 _state.value = UiState.Failed(
                     "Unable to create user: ${e.message}"
-
                 )
             }
         }

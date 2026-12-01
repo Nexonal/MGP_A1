@@ -15,14 +15,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -40,20 +36,6 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally
     )
     {
-        Text(
-            text = user.name,
-            style = MaterialTheme.typography.titleLarge,
-            color = Color.Black
-        )
-
-        Text(
-            text = user.country,
-            style = MaterialTheme.typography.bodyMedium,
-            color = Color.Black
-        )
-
-
-
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,8 +43,27 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                 .background(
                     Color.Gray,
                     RoundedCornerShape(50)
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Text(
+                    text = user.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
                 )
-        )
+
+                Text(
+                    text = user.country,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.Black
+                )
+            }
+        }
+
+
         Spacer(modifier = Modifier.height(20.dp))
         Column(
             modifier = Modifier
