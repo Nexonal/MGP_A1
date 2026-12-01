@@ -29,7 +29,7 @@ import com.nyp.scaffoldingapp.data.User
 
 
 @Composable
-fun Page1(user: User, userViewModel: UserViewModel , onLoginSuccess: (String) -> Unit, modifier: Modifier = Modifier) {
+fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User) -> Unit, modifier: Modifier = Modifier) {
     val accounts = remember { mutableStateListOf<User>() }
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
@@ -77,8 +77,7 @@ fun Page1(user: User, userViewModel: UserViewModel , onLoginSuccess: (String) ->
 
     if (showLoginPage) {
         LogInScreen(
-            user = user,
-            accounts = accounts,
+            accounts = user,
             onLoginSuccess = { loggedInName ->
 //                statusMessage = "Welcome back, $loggedInName!"
                 showLoginPage = false
@@ -236,9 +235,8 @@ fun SignupScreen(
 
 @Composable
 fun LogInScreen(
-    user: User,
-    accounts: SnapshotStateList<User>,
-    onLoginSuccess: (String) -> Unit,
+    accounts: List<User>,
+    onLoginSuccess: (User) -> Unit,
     onClose: () -> Unit
 ) {
     var name by remember { mutableStateOf("") }
@@ -288,16 +286,16 @@ fun LogInScreen(
 
                 Button(
                     onClick = {
-                        val trimmedName = name.trim()
-                        val matchesApiUser = user.name == trimmedName && user.password == password
-                        val matchedLocalAccount = accounts.find {
-                            it.name == trimmedName && it.password == password
+                        val matchedUser = accounts.find {
+                            it.name == name.trim() &&
+                                    it.password == password
                         }
-                        when {
-                            matchesApiUser -> onLoginSuccess(user.name)
-                            matchedLocalAccount != null -> onLoginSuccess(matchedLocalAccount.name)
-                            else -> errorMessage = "Invalid name or password."
+                        if (matchedUser != null) {
+                            onLoginSuccess(matchedUser)
+                        } else {
+                            errorMessage = "Invalid name or password."
                         }
+
                     }
                 ) {
                     Text("Log In")

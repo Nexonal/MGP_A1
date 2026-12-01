@@ -17,6 +17,8 @@ import com.nyp.scaffoldingapp.ui.user.UserScreen
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.UiState
+import com.nyp.scaffoldingapp.data.User
+
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
@@ -44,8 +46,18 @@ class MainActivity : ComponentActivity() {
 fun AppScaffold() {
     val userViewModel: UserViewModel = viewModel()
     val state by userViewModel.state.collectAsState()
+
+
     // rememberSaveable, not remember: the selected tab must survive a rotation.
-    var selectedTab by rememberSaveable { mutableStateOf(Tab.PAGE1) }
+    var selectedTab by rememberSaveable {
+        mutableStateOf(Tab.PAGE1)
+    }
+    var loggedInUser by remember {
+        mutableStateOf<User?>(null)
+    }
+
+
+
 
     Scaffold(
         bottomBar = {
@@ -83,7 +95,12 @@ fun AppScaffold() {
                         }
 
                         is UiState.Ready -> {
-                            Page1(user = current.user, userViewModel, onLoginSuccess = {selectedTab = Tab.PAGE2})
+                            Page1(    user = current.users,
+                                userViewModel = userViewModel,
+                                onLoginSuccess = { selectedUser ->
+                                    loggedInUser = selectedUser
+                                    selectedTab = Tab.PAGE2
+                                })
                         }
 
                         is UiState.Failed -> {
@@ -102,59 +119,37 @@ fun AppScaffold() {
                     }
                 }
                 Tab.PAGE2 -> {
-
-                    when (val current = state) {
-
-                        is UiState.Loading -> {
-                            CircularProgressIndicator()
-                        }
-
-                        is UiState.Ready -> {
-                            Page2(user = current.user)
-                        }
-
-                        is UiState.Failed -> {
-                            Column {
-                                Text("Error: ${current.message}")
-
-                                Button(
-                                    onClick = {
-                                        userViewModel.load()
-                                    }
-                                ) {
-                                    Text("Try Again")
-                                }
-                            }
-                        }
+                    if (loggedInUser != null) {
+                        Page2(user = loggedInUser!!)
+                    } else {
+                        Text("No user logged in yet.")
                     }
+
                 }
                 Tab.PAGE3 -> {
-
                     when (val current = state) {
-
                         is UiState.Loading -> {
                             CircularProgressIndicator()
                         }
 
                         is UiState.Ready -> {
-                            Page3(user = current.user)
+                            loggedInUser?.let { user ->
+                                Page3(
+                                    user = user,
+                                    otherUsers = current.users.filter {
+                                        it.id != user.id
+                                    }
+                                )
+                            } ?: Text("No user logged in yet.")
                         }
 
                         is UiState.Failed -> {
-                            Column {
-                                Text("Error: ${current.message}")
-
-                                Button(
-                                    onClick = {
-                                        userViewModel.load()
-                                    }
-                                ) {
-                                    Text("Try Again")
-                                }
-                            }
+                            Text("Error: ${current.message}")
                         }
                     }
                 }
+
+
                 Tab.PAGE4 -> Page4()
                 Tab.PAGE5 -> Page5()
             }

@@ -20,10 +20,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.text.style.TextAlign
 import com.nyp.scaffoldingapp.data.User
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import com.nyp.scaffoldingapp.R
+
 
 @Composable
 
-fun Page3(user: User,modifier: Modifier = Modifier) {
+fun Page3(user: User, otherUsers: List<User>,modifier: Modifier = Modifier) {
     val number = user.Streak
     val experience = user.experience
     Column(
@@ -36,29 +44,57 @@ fun Page3(user: User,modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(200.dp)
-                .background(
-                    Color.Gray
-                ),
+                .background(Color.Gray),
             contentAlignment = Alignment.Center
         ) {
-            Column(
-                modifier = Modifier.padding(16.dp)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = user.name,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.Black
+
+                // Profile Image
+                Image(
+                    painter = painterResource(R.drawable.cartoon_profile),
+                    contentDescription = "Profile Picture",
+                    modifier = Modifier
+                        .size(150.dp)
+                        .clip(CircleShape)
                 )
 
-                Text(
-                    text = user.country,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Black
-                )
+                Spacer(modifier = Modifier.width(16.dp))
+
+                // User Details
+                Column {
+
+                    Text(
+                        textAlign = TextAlign.Right,
+                        text = user.name,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.Black
+                    )
+
+                    Text(
+                        textAlign = TextAlign.Right,
+                        text = user.country,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.Black
+                    )
+
+                    Text(
+                        textAlign = TextAlign.Right,
+                        text = user.date_joined,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.Black
+                    )
+                }
             }
         }
 
         Spacer(modifier = Modifier.height(15.dp))
+
+        //Friends List
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -71,8 +107,36 @@ fun Page3(user: User,modifier: Modifier = Modifier) {
                         Color.LightGray,
                         RoundedCornerShape(20.dp)
                     )
-            )
+                    .padding(16.dp)
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    otherUsers.take(4).forEach { friend ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f)
+                                .background(
+                                    Color.White,
+                                    RoundedCornerShape(12.dp)
+                                )
+                                .padding(10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = friend.name,
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                        }
+                    }
+                }
+            }
 
+
+
+            // Streaks / XP / Langauges Learnt
             Box(
                 modifier = Modifier
                     .weight(1f)

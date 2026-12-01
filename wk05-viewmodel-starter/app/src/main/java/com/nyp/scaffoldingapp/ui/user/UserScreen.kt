@@ -1,14 +1,12 @@
 package com.nyp.scaffoldingapp.ui.user
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,7 +30,7 @@ fun UserScreen(
         // "val current = state" is needed: Kotlin cannot smart-cast a delegated property.
         when (val current = state) {
             is UiState.Loading -> Skeleton()
-            is UiState.Ready -> UserContent(current.user)
+            is UiState.Ready -> UserContent(current.users)
             is UiState.Failed -> ErrorMessage(current.message, onRetry = viewModel::load)
         }
     }
@@ -47,9 +45,15 @@ private fun Skeleton() {
 }
 
 @Composable
-private fun UserContent(user: User) {
-    // TODO 11: show the user's name, email and city, using the theme's text styles.
-    Text(user.name)
+private fun UserContent(users: List<User>) {
+    Column {
+        users.forEach { user ->
+            Text(
+                text = user.name,
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+    }
 }
 
 @Composable

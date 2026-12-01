@@ -36,27 +36,27 @@ class UserViewModel : ViewModel() {
             }
         }
     }
-    fun updateUser(user: User) {
-        viewModelScope.launch {
-            try {
-                val updatedUser = UserApi.updateUser(user)
-
-                _state.value = UiState.Ready(updatedUser)
-
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                _state.value = UiState.Failed(
-                    "Unable to update your profile."
-                )
-            }
-        }
-    }
+//    fun updateUser(user: User) {
+//        viewModelScope.launch {
+//            try {
+//                val updatedUser = UserApi.updateUser(user)
+//
+//                _state.value = UiState.Ready(updatedUser)
+//
+//            } catch (e: CancellationException) {
+//                throw e
+//            } catch (e: Exception) {
+//                _state.value = UiState.Failed(
+//                    "Unable to update your profile."
+//                )
+//            }
+//        }
+//    }
     fun createUser(user: User, onSuccess: () -> Unit) {
         viewModelScope.launch {
             try {
                 val newUser = UserApi.createUser(user)
-                _state.value = UiState.Ready(newUser)
+                _state.value = UiState.Ready(listOf(newUser))
                 onSuccess()
             } catch (e: CancellationException) {
                 throw e

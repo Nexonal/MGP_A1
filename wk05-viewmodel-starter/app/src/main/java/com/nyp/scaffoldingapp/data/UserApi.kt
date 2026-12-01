@@ -20,7 +20,7 @@ object UserApi {
 
 
     private const val TIMEOUT_MS = 10_000
-    suspend fun fetchUser(): User = withContext(Dispatchers.IO) {
+    suspend fun fetchUser(): List<User> = withContext(Dispatchers.IO) {
         val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = TIMEOUT_MS
@@ -28,7 +28,7 @@ object UserApi {
         }
         try {
             val body = connection.inputStream.bufferedReader().use { it.readText() }
-            parse(body)
+            parseUsers(body)
         } finally {
             connection.disconnect()
         }
@@ -210,4 +210,19 @@ private fun parse(body: String): User {
         date_joined = json.optString("date_joined", " "),
         experience = json.optInt("experience", 0)
     )
+}
+private fun parseUsers(body: String): List<User> {
+
+    val jsonArray = JSONArray(body)
+
+    val users = mutableListOf<User>()
+
+    for (i in 0 until jsonArray.length()) {
+
+        val jsonObject = jsonArray.getJSONObject(i)
+
+        users.add(parse(jsonObject.toString()))
+    }
+
+    return users
 }

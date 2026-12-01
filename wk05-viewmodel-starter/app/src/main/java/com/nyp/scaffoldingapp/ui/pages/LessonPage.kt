@@ -1,7 +1,5 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,10 +22,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.LaunchedEffect
 import com.nyp.scaffoldingapp.data.User
 @Composable
 //@Preview
 fun Page2(user: User,modifier: Modifier = Modifier) {
+    val scrollState = rememberScrollState()
+    val credits = user.Credits
+    val streak = user.Streak
+    LaunchedEffect(scrollState.maxValue) {
+        scrollState.scrollTo(scrollState.maxValue)
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -50,13 +55,13 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                 modifier = Modifier.padding(16.dp)
             ) {
                 Text(
-                    text = user.name,
+                    text = credits.toString(),
                     style = MaterialTheme.typography.titleLarge,
                     color = Color.Black
                 )
 
                 Text(
-                    text = user.country,
+                    text = streak.toString(),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Black
                 )
@@ -69,9 +74,9 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .verticalScroll(rememberScrollState()),
+                .verticalScroll(scrollState),
             horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        ){
             repeat(20) { index ->
                 val darkness = 40 + (index * 7)
                 Box(
