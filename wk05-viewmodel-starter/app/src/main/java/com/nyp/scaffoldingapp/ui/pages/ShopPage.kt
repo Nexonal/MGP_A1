@@ -24,10 +24,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 
 @Composable
 @Preview
 fun Page5(modifier: Modifier = Modifier) {
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -47,137 +51,112 @@ fun Page5(modifier: Modifier = Modifier) {
                         RoundedCornerShape(5)
                     )
             )
-
-            //Top Box
-            Box(
+            Text(
+                text = "Shop",
                 modifier = Modifier
-                    .padding(top = 15.dp)
-                    .fillMaxWidth(0.8f)
-                    .fillMaxHeight(0.3f)
                     .align(Alignment.TopCenter)
-                    .background(Color.DarkGray, RoundedCornerShape(5.dp))
-            ) {
-                // Smaller box on the left
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(0.3f)
-                        .background(Color.LightGray, RoundedCornerShape(5.dp))
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.pile_of_coins),
-                        contentDescription = "Coins",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                }
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        text = "Pile of Coins",
-                        color = Color.White
-                    )
-
-                    Spacer(modifier = Modifier.height(5.dp))
-
-                    Button(
-                        onClick = {
-                            // Button action here
-                        }
-                    ) {
-                        Text("View More")
-                    }
-                }
-            }
-
-            //Middle Box
-            Box(
+                    .padding(top = 10.dp),
+                style = MaterialTheme.typography.headlineMedium,
+                color = Color.Black
+            )
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .fillMaxHeight(0.3f)
-                    .align(Alignment.Center)
-                    .background(Color.DarkGray, RoundedCornerShape(5.dp))
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .padding(top = 65.dp)
+                    .verticalScroll(rememberScrollState()),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(0.3f)
-                        .background(Color.LightGray, RoundedCornerShape(5.dp))
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ice_cube_streak_freeze),
-                        contentDescription = "Ice",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                }
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        text = "Pile of Coins",
-                        color = Color.White
-                    )
 
-                    Spacer(modifier = Modifier.height(5.dp))
+                // Top Box
+                ShopItem(
+                    image = R.drawable.pile_of_coins,
+                    title = "Pile of Coins"
+                )
 
-                    Button(
-                        onClick = {
-                            // Button action here
-                        }
-                    ) {
-                        Text("View More")
-                    }
-                }
+                // Middle Box
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Ice Streak"
+                )
+
+                // Bottom Box
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Freeze"
+                )
+
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Freeze"
+                )
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Freeze"
+                )
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Freeze"
+                )
+                ShopItem(
+                    image = R.drawable.ice_cube_streak_freeze,
+                    title = "Freeze"
+                )
+
             }
+        }
 
-            //Bottom Box
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(0.8f)
-                    .fillMaxHeight(0.3f)
-                    .align(Alignment.BottomCenter)
-                    .background(Color.DarkGray, RoundedCornerShape(5.dp))
+
+        }
+    }
+
+@Composable
+fun ShopItem(image: Int, title: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth(0.8f)
+            .height(120.dp)
+            .padding(bottom = 10.dp)
+            .background(Color.DarkGray, RoundedCornerShape(5.dp))
+    ) {
+
+        // Image on the left
+        Box(
+            modifier = Modifier
+                .fillMaxHeight()
+                .fillMaxWidth(0.3f)
+                .background(Color.LightGray, RoundedCornerShape(5.dp))
+        ) {
+            Image(
+                painter = painterResource(id = image),
+                contentDescription = title,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+        }
+
+        // Text and button on the right
+        Column(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(10.dp)
+        ) {
+            Text(
+                text = title,
+                color = Color.White
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            Button(
+                onClick = {
+                    // Button action here
+                }
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(0.3f)
-                        .background(Color.LightGray, RoundedCornerShape(5.dp))
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ice_cube_streak_freeze),
-                        contentDescription = "Ice",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                }
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(10.dp)
-                ) {
-                    Text(
-                        text = "Pile of Coins",
-                        color = Color.White
-                    )
-
-                    Spacer(modifier = Modifier.height(5.dp))
-
-                    Button(
-                        onClick = {
-                            // Button action here
-                        }
-                    ) {
-                        Text("View More")
-                    }
-                }
+                Text("View More")
             }
         }
     }
+
+
 }

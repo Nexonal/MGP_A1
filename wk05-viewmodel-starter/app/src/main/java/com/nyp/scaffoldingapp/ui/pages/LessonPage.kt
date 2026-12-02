@@ -47,7 +47,8 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
         modifier = Modifier
             .fillMaxSize()
 //            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(top = 5.dp),
+
         horizontalAlignment = Alignment.CenterHorizontally
     )
     {
@@ -57,12 +58,16 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                 .height(100.dp)
                 .background(
                     Color.Gray,
-                    RoundedCornerShape(50)
+                    RoundedCornerShape(                topStart = 20.dp,
+                        topEnd = 20.dp,
+                        bottomStart = 0.dp,
+                        bottomEnd = 0.dp)
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Column(
-                modifier = Modifier.padding(16.dp)
+            Row(
+//                modifier = Modifier.padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(60.dp)
             ) {
                 Text(
                     text = credits.toString(),
@@ -72,15 +77,22 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
 
                 Text(
                     text = streak.toString(),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.titleLarge,
                     color = Color.Black
                 )
+                Text(
+                    text = "5/5",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = Color.Black
+
+                )
+
             }
         }
 
 
 
-        Spacer(modifier = Modifier.height(20.dp))
+//        Spacer(modifier = Modifier.height(20.dp))
         LaunchedEffect(Unit) {
             listState.animateScrollToItem(19)
         }
