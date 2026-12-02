@@ -150,7 +150,27 @@ fun AppScaffold() {
                 }
 
 
-                Tab.PAGE4 -> Page4()
+                Tab.PAGE4 -> {when (val current = state) {
+                    is UiState.Loading -> {
+                        CircularProgressIndicator()
+                    }
+
+                    is UiState.Ready -> {
+                        loggedInUser?.let { user ->
+                            Page4(
+                                user = user,
+                                otherUsers = current.users
+
+                            )
+                        } ?: Text("No user logged in yet.")
+                    }
+
+                    is UiState.Failed -> {
+                        Text("Error: ${current.message}")
+                    }
+                }
+                }
+
                 Tab.PAGE5 -> Page5()
             }
         }

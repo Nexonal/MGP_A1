@@ -1,11 +1,19 @@
 package com.nyp.scaffoldingapp.ui.pages
 
+import android.text.Layout
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAbsoluteAlignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
+import com.nyp.scaffoldingapp.data.User
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 /**
  * Page 4 — the game launcher.
@@ -20,37 +28,111 @@ import androidx.compose.ui.unit.dp
  * See the Week 9 slides. Do not guess at it from here.
  */
 @Composable
-fun Page4(modifier: Modifier = Modifier) {
+fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
+
+    val experience = user.experience
+    val name = user.name
+
     Column(
         modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Page 4", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "Sample Content",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        Box(
+            modifier = Modifier
+                .width(400.dp)
+                .height(150.dp)
+                .background(
+                    Color.LightGray,
+                    RoundedCornerShape(20.dp)
+                )
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
         )
+        {
+            Row(
 
-        Spacer(Modifier.height(32.dp))
+            )
+            {
+                Text(
+                    text = user.name,
+                    style = MaterialTheme.typography.titleMedium
+                )
 
-        Button(
-            onClick = {
-                // TODO (Week 9): launch your game Activity for a result.
-            },
-            modifier = Modifier.fillMaxWidth().height(56.dp)
-        ) {
-            Text("START")
+                Spacer(Modifier.width(50.dp))
+
+                Text(
+                    text = user.experience.toString(),
+                    style = MaterialTheme.typography.titleMedium
+                )
+            }
         }
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(25.dp))
 
-        Text(
-            "Not connected yet — see the Week 9 slides.",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Box(
+            modifier = Modifier
+                .width(400.dp)
+                .height(500.dp)
+                .background(
+                    Color.DarkGray
+                ),
+            contentAlignment = Alignment.Center // Centers the Column inside the Box
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(450.dp)
+                            .background(
+                                Color.LightGray,
+                                RoundedCornerShape(20.dp)
+                            )
+                            .padding(16.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            otherUsers.take(5).forEach { otherPlayers ->
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f)
+                                        .background(
+                                            Color.White,
+                                            RoundedCornerShape(12.dp)
+                                        )
+                                        .padding(10.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Row()
+                                    {
+                                        Text(
+                                            text = otherPlayers.name,
+                                            style = MaterialTheme.typography.titleMedium
+                                        )
+
+                                        Spacer(Modifier.width(50.dp))
+
+                                        Text(
+                                            text = otherPlayers.experience.toString(),
+                                            style = MaterialTheme.typography.titleMedium
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
+
