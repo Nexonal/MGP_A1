@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import com.nyp.scaffoldingapp.data.GlobalVariables
 
 @Composable
 @Preview
@@ -151,6 +152,7 @@ fun ShopItem(image: Int, title: String) {
             Button(
                 onClick = {
                     // Button action here
+                    GlobalVariables.creditsGlobal -= 50
                 }
             ) {
                 Text("View More")

@@ -14,6 +14,9 @@ import java.net.URL
  * The data source: the only code in the app that talks to the network.
  * The ViewModel calls fetchUser(); it never sees a URL or a connection.
  */
+class UnauthorizedException : IOException(
+    "401: Authentication Failed. Please check your API account."
+)
 object UserApi {
     private const val ENDPOINT = "https://c5gkcn.mockapi.dog/"
     private const val USERS_ENDPOINT = "https://c5gkcn.mockapi.dog/Data"
@@ -21,14 +24,35 @@ object UserApi {
 
     private const val TIMEOUT_MS = 10_000
     suspend fun fetchUser(): List<User> = withContext(Dispatchers.IO) {
+
         val connection = (URL(ENDPOINT).openConnection() as HttpURLConnection).apply {
             requestMethod = "GET"
             connectTimeout = TIMEOUT_MS
             readTimeout = TIMEOUT_MS
         }
+
         try {
-            val body = connection.inputStream.bufferedReader().use { it.readText() }
+
+            // Check response code FIRST
+            val responseCode = connection.responseCode
+
+            // Handle 401
+            if (responseCode == 401) {
+                throw UnauthorizedException()
+            }
+
+            // Handle other errors
+            if (responseCode !in 200..299) {
+                throw IOException("API error: $responseCode")
+            }
+
+            // Read successful response
+            val body = connection.inputStream.bufferedReader().use {
+                it.readText()
+            }
+
             parseUsers(body)
+
         } finally {
             connection.disconnect()
         }
@@ -81,6 +105,7 @@ object UserApi {
             // Check the server response
             val responseCode = connection.responseCode
 
+
             val responseStream = if (responseCode in 200..299) {
                 connection.inputStream
             } else {
@@ -91,6 +116,10 @@ object UserApi {
                 ?.bufferedReader()
                 ?.use { it.readText() }
                 .orEmpty()
+
+            if (responseCode == 401) {
+                throw UnauthorizedException()
+            }
 
             if (responseCode !in 200..299) {
                 throw IOException("API error: $responseCode - $responseBody")

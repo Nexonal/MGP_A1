@@ -32,14 +32,23 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import com.nyp.scaffoldingapp.R
+import com.nyp.scaffoldingapp.data.GlobalVariables
 
 
 @Composable
 //@Preview
 fun Page2(user: User,modifier: Modifier = Modifier) {
-    val credits = user.Credits
+
     val streak = user.Streak
     val listState = rememberLazyListState()
+
+    LaunchedEffect(user.id, user.Credits) {
+        GlobalVariables.initializeCredits(
+            userId = user.id,
+            apiCredits = user.Credits
+        )
+    }
+
 
 
 
@@ -58,7 +67,7 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                 .height(100.dp)
                 .background(
                     Color.Gray,
-                    RoundedCornerShape(                topStart = 20.dp,
+                    RoundedCornerShape(topStart = 20.dp,
                         topEnd = 20.dp,
                         bottomStart = 0.dp,
                         bottomEnd = 0.dp)
@@ -66,27 +75,60 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center
         ) {
             Row(
-//                modifier = Modifier.padding(10.dp),
-                horizontalArrangement = Arrangement.spacedBy(60.dp)
+                modifier = Modifier.padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(40.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = credits.toString(),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.Black
-                )
+                // Credits
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.coin_cartoon),
+                        contentDescription = "Credits",
+                        modifier = Modifier.size(50.dp)
+                    )
 
-                Text(
-                    text = streak.toString(),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.Black
-                )
-                Text(
-                    text = "5/5",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = Color.Black
+                    Text(
+                        text = GlobalVariables.creditsGlobal.toString(),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.Black
+                    )
+                }
 
-                )
+                // Streak
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.fire_cartoon),
+                        contentDescription = "Streak",
+                        modifier = Modifier.size(50.dp)
+                    )
 
+                    Text(
+                        text = streak.toString(),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.Black
+                    )
+                }
+
+                // Progress
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.balloon_cartoon),
+                        contentDescription = "Progress",
+                        modifier = Modifier.size(50.dp)
+                    )
+
+                    Text(
+                        text = "5/5",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = Color.Black
+                    )
+                }
             }
         }
 
