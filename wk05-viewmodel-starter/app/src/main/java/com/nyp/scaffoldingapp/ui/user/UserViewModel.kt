@@ -8,9 +8,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import com.nyp.scaffoldingapp.data.UiState
+import com.nyp.scaffoldingapp.data.UnauthorizedException
 import com.nyp.scaffoldingapp.data.User
 
 class UserViewModel : ViewModel() {
+    private var authenticationRejected = false
 
     // Private and mutable inside; public and read-only outside.
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
@@ -19,6 +21,10 @@ class UserViewModel : ViewModel() {
         load()
     }
     fun load() {
+        if (authenticationRejected) {
+            return
+        }
+
         viewModelScope.launch {
             _state.value = UiState.Loading
 
@@ -28,6 +34,15 @@ class UserViewModel : ViewModel() {
 
             } catch (e: CancellationException) {
                 throw e
+            }
+            catch (e: UnauthorizedException) {
+
+                // Remember that authentication failed
+                authenticationRejected = true
+
+                _state.value = UiState.Failed(
+                    "Authentication Failed (401). Please check your API account."
+                )
 
             } catch (e: Exception) {
                 _state.value = UiState.Failed(

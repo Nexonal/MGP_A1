@@ -34,6 +34,10 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
 
+    var isUnauthorized by remember {
+        mutableStateOf(false)
+    }
+
 
     Column(
         modifier.fillMaxSize().padding(24.dp),
@@ -84,6 +88,12 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
                 onLoginSuccess(loggedInName)
             },
             onClose = { showLoginPage = false }
+        )
+    }
+    if (isUnauthorized) {
+        Text(
+            text = "401: Authentication Failed",
+            color = Color.Red
         )
     }
 }
