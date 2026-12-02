@@ -22,21 +22,26 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.LaunchedEffect
 import com.nyp.scaffoldingapp.data.User
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.ButtonDefaults
+
+
 @Composable
 //@Preview
 fun Page2(user: User,modifier: Modifier = Modifier) {
-    val scrollState = rememberScrollState()
     val credits = user.Credits
     val streak = user.Streak
-    LaunchedEffect(scrollState.maxValue) {
-        scrollState.scrollTo(scrollState.maxValue)
-    }
+    val listState = rememberLazyListState()
+
+
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+//            .verticalScroll(rememberScrollState())
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     )
@@ -69,15 +74,19 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
         }
 
 
+
         Spacer(modifier = Modifier.height(20.dp))
-        Column(
+        LaunchedEffect(Unit) {
+            listState.animateScrollToItem(19)
+        }
+        LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
-                .verticalScroll(scrollState),
+                .weight(1f),
+                 state = listState,
             horizontalAlignment = Alignment.CenterHorizontally
         ){
-            repeat(20) { index ->
+            items(20) { index ->
                 val darkness = 40 + (index * 7)
                 Box(
                     modifier = Modifier
@@ -101,13 +110,17 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 1 clicked")
                                 }) {
                                     Text("Button 1")
                                 }
 
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 3 clicked")
                                 }) {
                                     Text("Button 3")
@@ -117,7 +130,9 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 2 clicked")
                                 }) {
                                     Text("Button 2")
@@ -128,7 +143,9 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 2 clicked")
                                 }) {
                                     Text("Button 2")
@@ -139,12 +156,16 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 1 clicked")
                                 }) {
                                     Text("Button 1")
                                 }
-                                Button(onClick = {
+                                Button(
+                                    colors = ButtonDefaults.buttonColors(Color.Transparent),
+                                    onClick = {
                                     println("Button 3 clicked")
                                 }) {
                                     Text("Button 3")
