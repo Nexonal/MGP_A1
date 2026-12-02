@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.data.User
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.activity.compose.BackHandler
 
 /**
  * Page 4 — the game launcher.

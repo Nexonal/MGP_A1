@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.data.GlobalVariables
+import androidx.activity.compose.BackHandler
 
 
 @Composable

@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.nyp.scaffoldingapp.data.GlobalVariables
+import androidx.activity.compose.BackHandler
 
 @Composable
 @Preview

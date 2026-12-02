@@ -18,7 +18,7 @@ import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.UiState
 import com.nyp.scaffoldingapp.data.User
-
+import androidx.activity.compose.BackHandler
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
@@ -55,6 +55,25 @@ fun AppScaffold() {
     var loggedInUser by remember {
         mutableStateOf<User?>(null)
     }
+    var pageHistory by remember {
+        mutableStateOf(listOf<Tab>())
+    }
+
+    fun navigateTo(tab: Tab) {
+        if (tab != selectedTab) {
+            pageHistory = pageHistory + selectedTab
+            selectedTab = tab
+        }
+    }
+    BackHandler(
+        enabled = pageHistory.isNotEmpty()
+    ) {
+        selectedTab = pageHistory.last()
+        pageHistory = pageHistory.dropLast(1)
+    }
+
+
+
 
 
 
@@ -65,12 +84,9 @@ fun AppScaffold() {
                 Tab.entries.filter { it != Tab.PAGE1 }.forEach { tab ->
                     NavigationBarItem(
                         selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
+                        onClick = {navigateTo(tab)},
                         icon = {
-                            // Icon() tints the image with the theme colour,
-                            // which is what gives you selected / unselected
-                            // states for free. Use Image() instead if you
-                            // want the picture's own colours.
+
                             Icon(
                                 painter = painterResource(tab.icon),
                                 contentDescription = tab.label
@@ -99,7 +115,7 @@ fun AppScaffold() {
                                 userViewModel = userViewModel,
                                 onLoginSuccess = { selectedUser ->
                                     loggedInUser = selectedUser
-                                    selectedTab = Tab.PAGE2
+                                    navigateTo(Tab.PAGE2)
                                 })
                         }
 
