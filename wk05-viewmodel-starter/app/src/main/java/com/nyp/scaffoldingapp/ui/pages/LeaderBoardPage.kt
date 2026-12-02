@@ -3,6 +3,9 @@ package com.nyp.scaffoldingapp.ui.pages
 import android.text.Layout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -33,6 +36,12 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
     val experience = user.experience
     val name = user.name
 
+    val allPlayers = otherUsers.distinctBy { it.id }
+    val rankedUsers = allPlayers.sortedByDescending { it.experience }
+
+    val userIndex = rankedUsers.indexOfFirst { it.id == user.id }
+    val userRank = if (userIndex >= 0) userIndex + 1 else null
+
     Column(
         modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.Center,
@@ -54,6 +63,13 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
 
             )
             {
+                Text(
+                    text = "#$userRank",
+                    style = MaterialTheme.typography.titleMedium
+                )
+
+                Spacer(Modifier.width(50.dp))
+
                 Text(
                     text = user.name,
                     style = MaterialTheme.typography.titleMedium
@@ -96,15 +112,16 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
                             )
                             .padding(16.dp)
                     ) {
-                        Column(
+                        LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            otherUsers.take(5).forEach { otherPlayers ->
+                            itemsIndexed(items = rankedUsers) { index, allPlayers ->
+                                val rank = index + 1
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .weight(1f)
+                                        .height(64.dp)
                                         .background(
                                             Color.White,
                                             RoundedCornerShape(12.dp)
@@ -112,17 +129,18 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
                                         .padding(10.dp),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Row()
-                                    {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
                                         Text(
-                                            text = otherPlayers.name,
+                                            text = "#$rank : ${allPlayers.name}",
                                             style = MaterialTheme.typography.titleMedium
                                         )
 
                                         Spacer(Modifier.width(50.dp))
 
                                         Text(
-                                            text = otherPlayers.experience.toString(),
+                                            text = allPlayers.experience.toString(),
                                             style = MaterialTheme.typography.titleMedium
                                         )
                                     }
