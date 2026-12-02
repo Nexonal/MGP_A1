@@ -36,7 +36,9 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
 
 
     Column(
-        modifier.fillMaxSize().padding(24.dp),
+        modifier
+            .fillMaxSize()
+            .padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -47,7 +49,9 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
         //sign up ================================================
         Button(
             onClick = { showSignupPage = true },
-            modifier = Modifier.fillMaxWidth().height(56.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
         ) {
             Text("SIGNUP")
         }
@@ -58,7 +62,9 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
         //Log in======================================================
         Button(
             onClick = { showLoginPage = true },
-            modifier = Modifier.fillMaxWidth().height(56.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp)
         ) {
             Text("LOGIN")
         }
@@ -92,7 +98,9 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
 @Composable
 private fun Placeholder(label: String, modifier: Modifier = Modifier) {
     Column(
-        modifier.fillMaxSize().padding(24.dp),
+        modifier
+            .fillMaxSize()
+            .padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -201,7 +209,9 @@ fun SignupScreen(
                             errorMessage = "Please enter both name and password."
                         } else if (accounts.any { it.name == name }) {
                             errorMessage = "That name is already taken."
-                        } else {
+                        } else if(password.none { it.isDigit()}){
+                            errorMessage = "Password must contain a number"
+                        }else {
                             val newUser = User(
                                 id = 0, name = name,
                                 password = password,
