@@ -27,6 +27,11 @@ import androidx.compose.runtime.LaunchedEffect
 import com.nyp.scaffoldingapp.data.User
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.res.painterResource
+import com.nyp.scaffoldingapp.R
 
 
 @Composable
@@ -113,19 +118,36 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 1 clicked")
-                                }) {
-                                    Text("Button 1")
+                                        println("Button 1 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 1 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 1")
+                                    }
                                 }
 
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 3 clicked")
-                                }) {
-                                    Text("Button 3")
+                                        println("Button 3 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 3 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 3")
+                                    }
                                 }
                             }
+
                             Column(
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.Center
@@ -133,9 +155,17 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 2 clicked")
-                                }) {
-                                    Text("Button 2")
+                                        println("Button 2 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 2 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 2")
+                                    }
                                 }
                             }
                         } else {
@@ -146,12 +176,20 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 2 clicked")
-                                }) {
-                                    Text("Button 2")
+                                        println("Button 2 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 2 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 2")
+                                    }
                                 }
                             }
-                            // RIGHT: Button 1 (top) and Button 3 (bottom)
+
                             Column(
                                 modifier = Modifier.fillMaxHeight(),
                                 verticalArrangement = Arrangement.SpaceBetween
@@ -159,16 +197,33 @@ fun Page2(user: User,modifier: Modifier = Modifier) {
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 1 clicked")
-                                }) {
-                                    Text("Button 1")
+                                        println("Button 1 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 1 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 1")
+                                    }
                                 }
+
                                 Button(
                                     colors = ButtonDefaults.buttonColors(Color.Transparent),
                                     onClick = {
-                                    println("Button 3 clicked")
-                                }) {
-                                    Text("Button 3")
+                                        println("Button 3 clicked")
+                                    }
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Image(
+                                            painter = painterResource(R.drawable.cartoon_cloud),
+                                            contentDescription = "Button 3 Image",
+                                            modifier = Modifier.size(40.dp)
+                                        )
+                                        Text("Button 3")
+                                    }
                                 }
                             }
                         }
