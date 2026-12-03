@@ -260,12 +260,9 @@ fun SignupScreen(
                                 ),
                                 Streak = 0, Credits = 0,
                                 date_joined = " ",
-                                experience = 0)
-                            userViewModel.createUser(newUser) {
-                                onSignupSuccess(name)
-                            }
-
-
+                                experience = 0
+                            )
+                            onSignupSuccess(name)
                         }
                     }
                 ) {
