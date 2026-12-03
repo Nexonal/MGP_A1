@@ -7,16 +7,18 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.data.User
-<<<<<<< Updated upstream
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.activity.compose.BackHandler
-=======
->>>>>>> Stashed changes
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Page 4 — the game launcher.
@@ -39,107 +41,127 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
     val userIndex = rankedUsers.indexOfFirst { it.id == user.id }
     val userRank = if (userIndex >= 0) userIndex + 1 else null
 
-    Column(
-        modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            modifier = Modifier
-                .width(400.dp)
-                .height(150.dp)
-                .background(
-                    Color.LightGray,
-                    RoundedCornerShape(20.dp)
-                )
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
-        )
-        {
-            Row(
+    var isLoading by remember {
+        mutableStateOf(true)
+    }
 
+    LaunchedEffect(isLoading) {
+        if (isLoading) {
+
+            // Simulate loading
+            delay(2000.milliseconds)
+
+            // Finish loading
+            isLoading = false
+        }
+    }
+
+    if (isLoading) {
+        LoadingScreen()
+    }
+    else{
+        Column(
+            modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(400.dp)
+                    .height(150.dp)
+                    .background(
+                        Color.LightGray,
+                        RoundedCornerShape(20.dp)
+                    )
+                    .padding(16.dp),
+                contentAlignment = Alignment.Center
             )
             {
-                Text(
-                    text = "#$userRank",
-                    style = MaterialTheme.typography.titleMedium
-                )
-
-                Spacer(Modifier.width(50.dp))
-
-                Text(
-                    text = user.name,
-                    style = MaterialTheme.typography.titleMedium
-                )
-
-                Spacer(Modifier.width(50.dp))
-
-                Text(
-                    text = user.experience.toString(),
-                    style = MaterialTheme.typography.titleMedium
-                )
-            }
-        }
-
-        Spacer(Modifier.height(25.dp))
-
-        Box(
-            modifier = Modifier
-                .width(400.dp)
-                .height(500.dp)
-                .background(
-                    Color.DarkGray
-                ),
-            contentAlignment = Alignment.Center // Centers the Column inside the Box
-        ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+
+                )
+                {
+                    Text(
+                        text = "#$userRank",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    Spacer(Modifier.width(50.dp))
+
+                    Text(
+                        text = user.name,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+
+                    Spacer(Modifier.width(50.dp))
+
+                    Text(
+                        text = user.experience.toString(),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(25.dp))
+
+            Box(
+                modifier = Modifier
+                    .width(400.dp)
+                    .height(500.dp)
+                    .background(
+                        Color.DarkGray
+                    ),
+                contentAlignment = Alignment.Center // Centers the Column inside the Box
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(450.dp)
-                            .background(
-                                Color.LightGray,
-                                RoundedCornerShape(20.dp)
-                            )
-                            .padding(16.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(450.dp)
+                                .background(
+                                    Color.LightGray,
+                                    RoundedCornerShape(20.dp)
+                                )
+                                .padding(16.dp)
                         ) {
-                            itemsIndexed(items = rankedUsers) { index, allPlayers ->
-                                val rank = index + 1
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(64.dp)
-                                        .background(
-                                            Color.White,
-                                            RoundedCornerShape(12.dp)
-                                        )
-                                        .padding(10.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Row(
-                                        verticalAlignment = Alignment.CenterVertically
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                itemsIndexed(items = rankedUsers) { index, allPlayers ->
+                                    val rank = index + 1
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(64.dp)
+                                            .background(
+                                                Color.White,
+                                                RoundedCornerShape(12.dp)
+                                            )
+                                            .padding(10.dp),
+                                        contentAlignment = Alignment.Center
                                     ) {
-                                        Text(
-                                            text = "#$rank : ${allPlayers.name}",
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = "#$rank : ${allPlayers.name}",
+                                                style = MaterialTheme.typography.titleMedium
+                                            )
 
-                                        Spacer(Modifier.width(50.dp))
+                                            Spacer(Modifier.width(50.dp))
 
-                                        Text(
-                                            text = allPlayers.experience.toString(),
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
+                                            Text(
+                                                text = allPlayers.experience.toString(),
+                                                style = MaterialTheme.typography.titleMedium
+                                            )
+                                        }
                                     }
                                 }
                             }
