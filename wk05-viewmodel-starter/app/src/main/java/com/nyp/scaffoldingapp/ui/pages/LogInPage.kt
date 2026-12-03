@@ -30,109 +30,338 @@ import androidx.activity.compose.BackHandler
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.LaunchedEffect
 import kotlin.time.Duration.Companion.milliseconds
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 @Composable
-fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User) -> Unit, modifier: Modifier = Modifier) {
+
+fun Page1(
+    user: List<User>,
+    userViewModel: UserViewModel,
+    onLoginSuccess: (User) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val accounts = remember { mutableStateListOf<User>() }
-    var showSignupPage by remember { mutableStateOf(false)}
-    var showLoginPage by remember { mutableStateOf(false)}
-    var isUnauthorized by remember {
-        mutableStateOf(false)
+
+    var showSignupPage by remember { mutableStateOf(false) }
+    var showLoginPage by remember { mutableStateOf(false) }
+    var isUnauthorized by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false) }
+    var loggedInUser by remember { mutableStateOf<User?>(null) }
+
+    // Entrance animation states
+    var showBackground by remember { mutableStateOf(false) }
+    var showHeading by remember { mutableStateOf(false) }
+    var showIllustration by remember { mutableStateOf(false) }
+    var showSubtitle by remember { mutableStateOf(false) }
+    var showSignupButton by remember { mutableStateOf(false) }
+    var showLoginButton by remember { mutableStateOf(false) }
+
+    // Background fade-in
+    val backgroundAlpha by animateFloatAsState(
+        targetValue = if (showBackground) 1f else 0f,
+        animationSpec = tween(300),
+        label = "background"
+    )
+
+    // Staggered entrance sequence
+    LaunchedEffect(Unit) {
+        showBackground = true
+
+        delay(300.milliseconds)
+        showHeading = true
+
+        delay(400.milliseconds)
+        showIllustration = true
+
+        delay(400.milliseconds)
+        showSubtitle = true
+
+        delay(300.milliseconds)
+        showSignupButton = true
+
+        delay(150.milliseconds)
+        showLoginButton = true
     }
-    var isLoading by remember {
-        mutableStateOf(false)
-    }
-    var loggedInUser by remember {
-        mutableStateOf<User?>(null)
-    }
+
+    // Login loading and navigation
     LaunchedEffect(isLoading) {
         if (isLoading) {
-
-            // Simulate loading
             delay(2000.milliseconds)
-
-            // Finish loading
             isLoading = false
 
-            // Navigate to Page2
             loggedInUser?.let { user ->
                 onLoginSuccess(user)
             }
-
         }
     }
 
-    Column(
-        modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    Box(
+        modifier = modifier.fillMaxSize()
     ) {
-        Text("HOLA !", style = MaterialTheme.typography.headlineMedium)
 
-        Spacer(Modifier.height(64.dp))
-
-        //sign up ================================================
-        Button(
-            onClick = { showSignupPage = true },
+        // Gradient background
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            Text("SIGNUP")
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-
-        //Log in====================================================
-        Button(
-            onClick = { showLoginPage = true },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
-        ) {
-            Text("LOGIN")
-        }
-    }
-
-    if (showSignupPage) {
-        SignupScreen(
-            accounts = accounts,
-            userViewModel = userViewModel,
-            onSignupSuccess = { signedUpName ->
-                showSignupPage = false
-            },
-            onClose = { showSignupPage = false }
+                .fillMaxSize()
+                .alpha(backgroundAlpha)
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF21145C),
+                            Color(0xFF4935A8),
+                            Color(0xFF167DAD)
+                        )
+                    )
+                )
         )
-    }
 
-    if (showLoginPage) {
-        LogInScreen(
-            accounts = user,
-            onLoginSuccess = { user ->
-                showLoginPage = false
-                loggedInUser = user
-                isLoading = true
-            },
-            onClose = {
-                showLoginPage = false
+        // Main welcome content
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+
+            // 1. Welcome heading
+            AnimatedVisibility(
+                visible = showHeading,
+                enter = fadeIn(tween(400)) +
+                        slideInVertically(
+                            animationSpec = tween(400),
+                            initialOffsetY = { -it / 2 }
+                        )
+            ) {
+                Text(
+                    text = "HOLA!",
+                    fontSize = 56.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = Color.White
+                )
             }
-        )
-    }
 
-    if (isUnauthorized) {
-        Text(
-            text = "401: Authentication Failed",
-            color = Color.Red
-        )
-    }
-    if (isLoading) {
-        LoadingScreen()
+            Spacer(Modifier.height(24.dp))
+
+            // 2. Globe illustration
+            AnimatedVisibility(
+                visible = showIllustration,
+                enter = fadeIn(tween(400)) +
+                        scaleIn(
+                            initialScale = 0.5f,
+                            animationSpec = tween(400)
+                        )
+            ) {
+                LanguageIllustration()
+            }
+
+            Spacer(Modifier.height(24.dp))
+
+            // 3. Subtitle
+            AnimatedVisibility(
+                visible = showSubtitle,
+                enter = fadeIn(tween(300)) +
+                        slideInVertically(
+                            animationSpec = tween(300),
+                            initialOffsetY = { it / 3 }
+                        )
+            ) {
+                Text(
+                    text = "Your journey to a new language starts here.",
+                    fontSize = 16.sp,
+                    color = Color.White.copy(alpha = 0.9f),
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+
+            Spacer(Modifier.height(48.dp))
+
+            // 4. Signup button
+            AnimatedVisibility(
+                visible = showSignupButton,
+                enter = fadeIn(tween(350)) +
+                        slideInVertically(
+                            animationSpec = tween(350),
+                            initialOffsetY = { it }
+                        )
+            ) {
+                Button(
+                    onClick = { showSignupPage = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFFFFB74D)
+                    )
+                ) {
+                    Text(
+                        text = "SIGN UP",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF29204F)
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(18.dp))
+
+            // 5. Login button
+            AnimatedVisibility(
+                visible = showLoginButton,
+                enter = fadeIn(tween(350)) +
+                        slideInVertically(
+                            animationSpec = tween(350),
+                            initialOffsetY = { it }
+                        )
+            ) {
+                Button(
+                    onClick = { showLoginPage = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(56.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                        containerColor = Color.White.copy(alpha = 0.18f)
+                    )
+                ) {
+                    Text(
+                        text = "LOGIN",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+        }
+
+        // Signup dialog
+        if (showSignupPage) {
+            SignupScreen(
+                accounts = accounts,
+                userViewModel = userViewModel,
+                onSignupSuccess = {
+                    showSignupPage = false
+                },
+                onClose = {
+                    showSignupPage = false
+                }
+            )
+        }
+
+        // Login dialog
+        if (showLoginPage) {
+            LogInScreen(
+                accounts = user,
+                onLoginSuccess = { loggedUser ->
+                    showLoginPage = false
+                    loggedInUser = loggedUser
+                    isLoading = true
+                },
+                onClose = {
+                    showLoginPage = false
+                }
+            )
+        }
+
+        if (isUnauthorized) {
+            Text(
+                text = "401: Authentication Failed",
+                color = Color.Red,
+                modifier = Modifier.align(Alignment.BottomCenter)
+            )
+        }
+
+        if (isLoading) {
+            LoadingScreen()
+        }
     }
 }
 
+
+
+@Composable
+fun LanguageIllustration() {
+
+    Box(
+        modifier = Modifier.size(190.dp),
+        contentAlignment = Alignment.Center
+    ) {
+
+        // Main globe background
+        Box(
+            modifier = Modifier
+                .size(150.dp)
+                .background(
+                    color = Color.White.copy(alpha = 0.15f),
+                    shape = CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "🌍",
+                fontSize = 85.sp
+            )
+        }
+
+        // Floating language bubbles
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .size(55.dp)
+                .background(
+                    Color(0xFFFFB74D),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Hola!", fontWeight = FontWeight.Bold,
+                color = Color(0xFF29204F), fontSize = 12.sp)
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .size(55.dp)
+                .background(
+                    Color(0xFF80DEEA),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("你好", fontWeight = FontWeight.Bold,
+                color = Color(0xFF164B64), fontSize = 14.sp)
+        }
+
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .size(55.dp)
+                .background(
+                    Color(0xFFE1BEE7),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("Ciao!", fontWeight = FontWeight.Bold,
+                color = Color(0xFF542C69), fontSize = 12.sp)
+        }
+    }
+}
 
 @Composable
 private fun Placeholder(label: String, modifier: Modifier = Modifier) {
