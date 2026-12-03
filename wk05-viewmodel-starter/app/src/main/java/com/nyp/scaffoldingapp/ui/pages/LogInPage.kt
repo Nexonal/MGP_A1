@@ -185,7 +185,8 @@ fun SignupScreen(
     ) {
         Box(
             modifier = Modifier
-                .size(400.dp)
+                .width(400.dp)
+                .height(500.dp)
                 .background(color = Color.LightGray)
                 .padding(12.dp),
             contentAlignment = Alignment.Center

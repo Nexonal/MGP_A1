@@ -90,27 +90,29 @@ fun AppScaffold() {
     ) {
         Scaffold(
             bottomBar = {
-                NavigationBar {
-                    Tab.entries
-                        .filter { it != Tab.PAGE1 }
-                        .forEach { tab ->
+                if (selectedTab != Tab.PAGE1) {
+                    NavigationBar {
+                        Tab.entries
+                            .filter { it != Tab.PAGE1 }
+                            .forEach { tab ->
 
-                            NavigationBarItem(
-                                selected = selectedTab == tab,
-                                onClick = {
-                                    navigateTo(tab)
-                                },
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(tab.icon),
-                                        contentDescription = tab.label
-                                    )
-                                },
-                                label = {
-                                    Text(tab.label)
-                                }
-                            )
-                        }
+                                NavigationBarItem(
+                                    selected = selectedTab == tab,
+                                    onClick = {
+                                        navigateTo(tab)
+                                    },
+                                    icon = {
+                                        Icon(
+                                            painter = painterResource(tab.icon),
+                                            contentDescription = tab.label
+                                        )
+                                    },
+                                    label = {
+                                        Text(tab.label)
+                                    }
+                                )
+                            }
+                    }
                 }
             }
         ) { padding ->
