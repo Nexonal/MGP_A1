@@ -30,6 +30,8 @@ import com.nyp.scaffoldingapp.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.*
+import androidx.compose.foundation.clickable
 
 
 @Composable
@@ -166,14 +168,81 @@ fun Page3(user: User, otherUsers: List<User>,modifier: Modifier = Modifier) {
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(100.dp))
+
+                    var showAllLanguages by remember { mutableStateOf(false) }
+
+                    val languages = user.languagelist
+                    val displayedLanguages = if (showAllLanguages) {
+                        languages
+                    } else {
+                        languages.take(2)
+                    }
+
+
+                    //flags and lanaguges
                     Text(
-                        text = experience.toString(),
-                        style = MaterialTheme.typography.titleLarge,
+                        text = "Languages Learnt",
+                        style = MaterialTheme.typography.titleMedium,
                         color = Color.White
                     )
+
+                    Spacer(modifier = Modifier.height(15.dp))
+
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        displayedLanguages.chunked(2).forEach { languageRow ->
+
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(15.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                languageRow.forEach { language ->
+
+                                    Image(
+                                        painter = painterResource(
+                                            getLanguageFlag(language.languageName)
+                                        ),
+                                        contentDescription = language.languageName,
+                                        modifier = Modifier
+                                            .size(45.dp)
+                                            .clip(CircleShape)
+                                    )
+                                }
+                            }
+                        }
+
+                        // More / Less button
+                        if (languages.size > 2) {
+                            Text(
+                                text = if (showAllLanguages) "Show Less ▲" else "+ More ▼",
+                                color = Color.White,
+                                style = MaterialTheme.typography.bodyMedium,
+                                modifier = Modifier.clickable {
+                                    showAllLanguages = !showAllLanguages
+                                }
+                            )
+                        }
+                    }
+
                 }
             }
         }
+    }
+}
+
+fun getLanguageFlag(language: String): Int {
+    return when (language.lowercase()) {
+        "english" -> R.drawable.united_kingdom_flag
+        "mandarin" -> R.drawable.china_flag
+        "japanese" -> R.drawable.japan_flag
+        "Korean" -> R.drawable.southkorea_flag
+        "German" -> R.drawable.germany_flag
+        "French" -> R.drawable.france_flag
+        "Spanish" -> R.drawable.spain_flag
+        "Malay" -> R.drawable.malaysia_flag
+        "Hindi" -> R.drawable.india_flag
+        else -> R.drawable.united_nation_flag
     }
 }
 
