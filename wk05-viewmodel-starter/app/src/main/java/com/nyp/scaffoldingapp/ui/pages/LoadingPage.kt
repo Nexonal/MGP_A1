@@ -41,6 +41,6 @@ fun LoadingScreen() {
 
         Spacer(Modifier.height(16.dp))
 
-        Text("Loading your account...")
+        Text("Loading Data...")
     }
 }
