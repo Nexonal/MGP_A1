@@ -245,8 +245,8 @@ fun SignupScreen(
 
                 Button(
                     onClick = {
-                        if (name.isBlank() || password.isBlank()) {
-                            errorMessage = "Please enter both name and password."
+                        if (name.isBlank() || password.isBlank() || country.isBlank() ||language.isBlank()) {
+                            errorMessage = "Please fill in your details in every blank."
                         } else if (accounts.any { it.name == name }) {
                             errorMessage = "That name is already taken."
                         } else if(password.none { it.isDigit()}){
