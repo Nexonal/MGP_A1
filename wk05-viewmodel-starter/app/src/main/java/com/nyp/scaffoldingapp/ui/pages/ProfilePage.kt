@@ -61,13 +61,10 @@ fun Page3(
 
     // Animation sequence
     LaunchedEffect(Unit) {
-
         // Show profile first
         profileVisible = true
-
         // Wait before showing bottom boxes
         delay(400.milliseconds)
-
         bottomBoxesVisible = true
     }
 
@@ -79,12 +76,7 @@ fun Page3(
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-
-
-
         // PROFILE CARD
-
-
         AnimatedVisibility(
             visible = profileVisible,
             enter = fadeIn(
@@ -94,7 +86,6 @@ fun Page3(
                 animationSpec = tween(800)
             )
         ) {
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -111,14 +102,12 @@ fun Page3(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-
                     // Profile Image
                     Image(
                         painter = painterResource(
@@ -132,11 +121,9 @@ fun Page3(
                             .padding(4.dp)
                             .clip(CircleShape)
                     )
-
                     Spacer(
                         modifier = Modifier.width(16.dp)
                     )
-
                     // User Details
                     Column(
                         horizontalAlignment = Alignment.End
@@ -148,22 +135,18 @@ fun Page3(
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White
                         )
-
                         Spacer(
                             modifier = Modifier.height(6.dp)
                         )
-
                         Text(
                             text = "📍 ${user.country}",
                             textAlign = TextAlign.Right,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.White
                         )
-
                         Spacer(
                             modifier = Modifier.height(6.dp)
                         )
-
                         Text(
                             text = "📅 Joined ${user.date_joined}",
                             textAlign = TextAlign.Right,
@@ -174,26 +157,15 @@ fun Page3(
                 }
             }
         }
-
-
         Spacer(
             modifier = Modifier.height(15.dp)
         )
-
-
-
         // FRIENDS AND STATISTICS
-
-
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-
-
             // FRIENDS BOX
-
-
             AnimatedVisibility(
                 visible = bottomBoxesVisible,
                 modifier = Modifier.weight(1f),
@@ -249,12 +221,7 @@ fun Page3(
                     }
                 }
             }
-
-
-
             // STREAK / XP / LANGUAGES BOX
-
-
             AnimatedVisibility(
                 visible = bottomBoxesVisible,
                 modifier = Modifier.weight(1f),
@@ -296,45 +263,34 @@ fun Page3(
                         Spacer(
                             modifier = Modifier.height(100.dp)
                         )
-
                         // Experience
                         Text(
                             text = experience.toString(),
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White
                         )
-
                         Spacer(
                             modifier = Modifier.height(100.dp)
                         )
-
-
                         // Languages
                         var showAllLanguages by remember {
                             mutableStateOf(false)
                         }
-
                         val languages = user.languagelist
-
                         val displayedLanguages =
                             if (showAllLanguages) {
                                 languages
                             } else {
                                 languages.take(2)
                             }
-
-
                         Text(
                             text = "Languages Learnt",
                             style = MaterialTheme.typography.titleMedium,
                             color = Color.White
                         )
-
                         Spacer(
                             modifier = Modifier.height(15.dp)
                         )
-
-
                         Column(
                             verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
@@ -360,8 +316,6 @@ fun Page3(
                                     }
                                 }
                             }
-
-
                             // More / Less button
                             if (languages.size > 2) {
 
@@ -386,11 +340,7 @@ fun Page3(
     }
 }
 
-
-
 // LANGUAGE FLAGS
-
-
 fun getLanguageFlag(language: String): Int {
 
     return when (language.lowercase()) {

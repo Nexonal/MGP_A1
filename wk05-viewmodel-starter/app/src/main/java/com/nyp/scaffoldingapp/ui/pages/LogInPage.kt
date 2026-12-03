@@ -17,16 +17,12 @@ import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.nyp.scaffoldingapp.Tab
 import com.nyp.scaffoldingapp.data.Languages
-import com.nyp.scaffoldingapp.data.UserApi
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import com.nyp.scaffoldingapp.data.User
-import androidx.activity.compose.BackHandler
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.LaunchedEffect
 import kotlin.time.Duration.Companion.milliseconds
@@ -35,12 +31,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -363,24 +357,24 @@ fun LanguageIllustration() {
     }
 }
 
-@Composable
-private fun Placeholder(label: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(label, style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "Replace this with your own content.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
-}
+//@Composable
+//private fun Placeholder(label: String, modifier: Modifier = Modifier) {
+//    Column(
+//        modifier
+//            .fillMaxSize()
+//            .padding(24.dp),
+//        verticalArrangement = Arrangement.Center,
+//        horizontalAlignment = Alignment.CenterHorizontally
+//    ) {
+//        Text(label, style = MaterialTheme.typography.headlineMedium)
+//        Spacer(Modifier.height(8.dp))
+//        Text(
+//            "Replace this with your own content.",
+//            style = MaterialTheme.typography.bodyMedium,
+//            color = MaterialTheme.colorScheme.onSurfaceVariant
+//        )
+//    }
+//}
 
 
 //@Composable
