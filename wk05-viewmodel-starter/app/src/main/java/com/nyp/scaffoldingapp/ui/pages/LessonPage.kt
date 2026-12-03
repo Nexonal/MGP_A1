@@ -18,8 +18,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyColumn
@@ -28,33 +26,21 @@ import com.nyp.scaffoldingapp.data.User
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.res.painterResource
 import com.nyp.scaffoldingapp.R
 import com.nyp.scaffoldingapp.data.GlobalVariables
-import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.core.tween
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
-import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 
@@ -89,20 +75,6 @@ fun Page2(
     }
 }
 
-@Composable
-fun rememberIsOnScreen(): Pair<Modifier, Boolean> {
-    var isVisible by remember { mutableStateOf(false) }
-
-    val modifier = Modifier.onGloballyPositioned { coordinates ->
-        val bounds = coordinates.boundsInWindow()
-        val screenHeight = coordinates.findRootCoordinates()
-            .size.height.toFloat()
-
-        isVisible = bounds.bottom > 0 && bounds.top < screenHeight
-    }
-
-    return modifier to isVisible
-}
 @Composable
 fun AnimatedScrollButton(
     onClick: () -> Unit,
@@ -325,7 +297,7 @@ fun Page2Content(
                                             contentDescription = "Button 1 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 1")
+                                        Text("Lesson")
                                     }
                                 }
 
@@ -343,7 +315,7 @@ fun Page2Content(
                                             contentDescription = "Button 3 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 3")
+                                        Text("Lesson")
                                     }
                                 }
                             }
@@ -366,7 +338,7 @@ fun Page2Content(
                                             contentDescription = "Button 2 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 2")
+                                        Text("Lesson")
                                     }
                                 }
                             }
@@ -391,7 +363,7 @@ fun Page2Content(
                                             contentDescription = "Button 2 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 2")
+                                        Text("Lesson")
                                     }
                                 }
                             }
@@ -416,7 +388,7 @@ fun Page2Content(
                                             contentDescription = "Button 1 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 1")
+                                        Text("Lesson")
                                     }
                                 }
 
@@ -434,7 +406,7 @@ fun Page2Content(
                                             contentDescription = "Button 3 Image",
                                             modifier = Modifier.size(40.dp)
                                         )
-                                        Text("Button 3")
+                                        Text("Lesson")
                                     }
                                 }
                             }

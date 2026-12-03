@@ -246,7 +246,6 @@ fun Page1(
         if (showSignupPage) {
             SignupScreen(
                 accounts = accounts,
-                userViewModel = userViewModel,
                 onSignupSuccess = {
                     showSignupPage = false
                 },
@@ -357,42 +356,9 @@ fun LanguageIllustration() {
     }
 }
 
-//@Composable
-//private fun Placeholder(label: String, modifier: Modifier = Modifier) {
-//    Column(
-//        modifier
-//            .fillMaxSize()
-//            .padding(24.dp),
-//        verticalArrangement = Arrangement.Center,
-//        horizontalAlignment = Alignment.CenterHorizontally
-//    ) {
-//        Text(label, style = MaterialTheme.typography.headlineMedium)
-//        Spacer(Modifier.height(8.dp))
-//        Text(
-//            "Replace this with your own content.",
-//            style = MaterialTheme.typography.bodyMedium,
-//            color = MaterialTheme.colorScheme.onSurfaceVariant
-//        )
-//    }
-//}
-
-
-//@Composable
-//fun Counter() {
-//    Column{
-//        Spacer(Modifier.height(45.dp))
-//        var count by remember { mutableStateOf(0) }
-//        Button(onClick = { count++ }) {
-//            Text("Tapped $count times")
-//        }
-//    }
-//
-//}
-
 @Composable
 fun SignupScreen(
     accounts: SnapshotStateList<User>,
-    userViewModel: UserViewModel,
     onSignupSuccess: (String) -> Unit,
     onClose: () -> Unit
 ) {

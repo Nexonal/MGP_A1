@@ -1,11 +1,8 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-import android.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -21,24 +18,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.data.User
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
-/**
- * Page 4 — the game launcher.
- *
- * The button is deliberately NOT wired up. Connecting it to a LibGDX
- * Activity is Assignment 2, and it is taught in the Week 9 session:
- *
- *   - launching an Activity for a result
- *   - passing a value back, and what happens when there isn't one
- *   - the lifecycle trap that leaks on the second launch
- *
- * See the Week 9 slides. Do not guess at it from here.
- */
 @Composable
 fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
 
@@ -75,88 +62,119 @@ fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
         LoadingScreen()
     }
     else{
-
-        Column(
-            modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(400.dp)
-                    .height(150.dp)
-                    .background(
-                        Color.LightGray,
-                        RoundedCornerShape(20.dp)
+        Box(modifier = Modifier
+            .fillMaxSize()
+//            .alpha(backgroundAlpha)
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF21145C),
+                        Color(0xFF4935A8),
+                        Color(0xFF167DAD)
                     )
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
+                )
             )
-            {
-                Row(
+        )
+        {
+            Column(
+                modifier
+                    .fillMaxSize()
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
 
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(400.dp)
+                        .height(150.dp)
+                        .background(
+                            Color.LightGray,
+                            RoundedCornerShape(10.dp)
+                        ),
+                    contentAlignment = Alignment.Center
                 )
                 {
-                    Text(
-                        text = "#$userRank",
-                        style = MaterialTheme.typography.titleMedium
-                    )
+                    Box(
+                    modifier = Modifier
+                        .width(400.dp)
+                        .height(150.dp)
+                        .padding(10.dp)
+                        .background(
+                            Color.White,
+                            RoundedCornerShape(10.dp)
+                        ),
+                    contentAlignment = Alignment.Center
+                    ){
+                        Row(
 
-                    Spacer(Modifier.width(50.dp))
+                        )
+                        {
+                            Text(
+                                text = "#$userRank",
+                                style = MaterialTheme.typography.titleMedium
+                            )
 
-                    Text(
-                        text = user.name,
-                        style = MaterialTheme.typography.titleMedium
-                    )
+                            Spacer(Modifier.width(50.dp))
 
-                    Spacer(Modifier.width(50.dp))
+                            Text(
+                                text = user.name,
+                                style = MaterialTheme.typography.titleMedium
+                            )
 
-                    Text(
-                        text = user.experience.toString(),
-                        style = MaterialTheme.typography.titleMedium
-                    )
+                            Spacer(Modifier.width(50.dp))
+
+                            Text(
+                                text = user.experience.toString(),
+                                style = MaterialTheme.typography.titleMedium
+                            )
+
+                        }
+                    }
                 }
-            }
 
-            Spacer(Modifier.height(25.dp))
+                Spacer(Modifier.height(25.dp))
 
-            Box(
-                modifier = Modifier
-                    .width(400.dp)
-                    .height(500.dp)
-                    .background(
-                        Color.DarkGray
-                    ),
-                contentAlignment = Alignment.Center // Centers the Column inside the Box
-            ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Box(
+                    modifier = Modifier
+                        .width(400.dp)
+                        .height(500.dp)
+                        .background(
+                            Color(0xFF172B45),
+                            RoundedCornerShape(20.dp)
+                        ),
+                    contentAlignment = Alignment.Center // Centers the Column inside the Box
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(450.dp)
-                                .background(
-                                    Color.LightGray,
-                                    RoundedCornerShape(20.dp)
-                                )
-                                .padding(16.dp)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
-                            LazyColumn(
-                                modifier = Modifier.fillMaxSize(),
-                                verticalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                itemsIndexed(items = rankedUsers) { index, allPlayers ->
-                                    LeaderBoardData(
-                                        rank =  index + 1,
-                                        player = allPlayers,
-                                        index = index,
-                                        visible = LBVisible
+                            Box(
+                                modifier = Modifier
+                                    .width(400.dp)
+                                    .height(500.dp)
+                                    .padding(25.dp)
+                                    .background(
+                                        Color.LightGray,
+                                        RoundedCornerShape(20.dp)
                                     )
+                                    .padding(16.dp)
+                            ) {
+                                LazyColumn(
+                                    modifier = Modifier.fillMaxSize(),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    itemsIndexed(items = rankedUsers) { index, allPlayers ->
+                                        LeaderBoardData(
+                                            rank =  index + 1,
+                                            player = allPlayers,
+                                            index = index,
+                                            visible = LBVisible
+                                        )
+                                    }
                                 }
                             }
                         }

@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -68,6 +69,19 @@ fun Page3(
         bottomBoxesVisible = true
     }
 
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF21145C),
+                        Color(0xFF4935A8),
+                        Color(0xFF167DAD)
+                    )
+                )
+            )
+    )
 
     Column(
         modifier = modifier
@@ -255,7 +269,7 @@ fun Page3(
 
                         // Streak
                         Text(
-                            text = number.toString(),
+                            text = "Streak: " + number,
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White
                         )
@@ -265,7 +279,7 @@ fun Page3(
                         )
                         // Experience
                         Text(
-                            text = experience.toString(),
+                            text = "EXP: " + experience,
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White
                         )
