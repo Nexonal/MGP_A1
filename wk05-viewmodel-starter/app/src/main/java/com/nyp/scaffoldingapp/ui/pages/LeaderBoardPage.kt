@@ -1,23 +1,22 @@
 package com.nyp.scaffoldingapp.ui.pages
 
-import android.text.Layout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAbsoluteAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.dp
 import com.nyp.scaffoldingapp.data.User
+<<<<<<< Updated upstream
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.activity.compose.BackHandler
+=======
+>>>>>>> Stashed changes
 
 /**
  * Page 4 — the game launcher.
@@ -33,9 +32,6 @@ import androidx.activity.compose.BackHandler
  */
 @Composable
 fun Page4(user: User, otherUsers: List<User>, modifier: Modifier = Modifier) {
-
-    val experience = user.experience
-    val name = user.name
 
     val allPlayers = otherUsers.distinctBy { it.id }
     val rankedUsers = allPlayers.sortedByDescending { it.experience }
