@@ -19,6 +19,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.UiState
 import com.nyp.scaffoldingapp.data.User
 import androidx.activity.compose.BackHandler
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
+
 /**
  * The four bottom tabs. An enum keeps the list in one place — add a tab here
  * and the navigation bar updates itself.
@@ -34,6 +43,7 @@ enum class Tab(val label: String, @DrawableRes val icon: Int) {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContent {
             ScaffoldingTheme {
                 AppScaffold()
@@ -47,15 +57,15 @@ fun AppScaffold() {
     val userViewModel: UserViewModel = viewModel()
     val state by userViewModel.state.collectAsState()
 
-
-    // rememberSaveable, not remember: the selected tab must survive a rotation.
     var selectedTab by rememberSaveable {
         mutableStateOf(Tab.PAGE1)
     }
-    var loggedInUser by remember {
-        mutableStateOf<User?>(null)
+
+    var loggedInUser by rememberSaveable {
+        mutableStateOf<Int?>(null)
     }
-    var pageHistory by remember {
+
+    var pageHistory by rememberSaveable {
         mutableStateOf(listOf<Tab>())
     }
 
@@ -65,6 +75,7 @@ fun AppScaffold() {
             selectedTab = tab
         }
     }
+
     BackHandler(
         enabled = pageHistory.isNotEmpty()
     ) {
@@ -72,123 +83,205 @@ fun AppScaffold() {
         pageHistory = pageHistory.dropLast(1)
     }
 
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF80C8E0))
+    ) {
+        Scaffold(
+            bottomBar = {
+                NavigationBar {
+                    Tab.entries
+                        .filter { it != Tab.PAGE1 }
+                        .forEach { tab ->
 
-
-
-
-
-
-    Scaffold(
-        bottomBar = {
-            NavigationBar {
-                Tab.entries.filter { it != Tab.PAGE1 }.forEach { tab ->
-                    NavigationBarItem(
-                        selected = selectedTab == tab,
-                        onClick = {navigateTo(tab)},
-                        icon = {
-
-                            Icon(
-                                painter = painterResource(tab.icon),
-                                contentDescription = tab.label
+                            NavigationBarItem(
+                                selected = selectedTab == tab,
+                                onClick = {
+                                    navigateTo(tab)
+                                },
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(tab.icon),
+                                        contentDescription = tab.label
+                                    )
+                                },
+                                label = {
+                                    Text(tab.label)
+                                }
                             )
-                        },
-                        label = { Text(tab.label) }
-                    )
+                        }
                 }
             }
-        }
-    ) { padding ->
-        // Use the padding Scaffold gives you, or your content hides behind
-        // the navigation bar.
-        Box(Modifier.padding(padding).fillMaxSize()) {
-            when (selectedTab) {
-                Tab.PAGE1 -> {
+        ) { padding ->
 
-                    when (val current = state) {
+            Box(
+                Modifier
+                    .padding(padding)
+                    .fillMaxSize()
+            ) {
 
-                        is UiState.Loading -> {
-                            CircularProgressIndicator()
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+
+                        if (targetState.ordinal > initialState.ordinal) {
+
+                            // Moving to a higher page number
+                            slideInHorizontally(
+                                animationSpec = tween(400),
+                                initialOffsetX = { fullWidth -> fullWidth }
+                            ) togetherWith slideOutHorizontally(
+                                animationSpec = tween(400),
+                                targetOffsetX = { fullWidth -> -fullWidth }
+                            )
+
+                        } else {
+
+                            // Moving to a lower page number
+                            slideInHorizontally(
+                                animationSpec = tween(400),
+                                initialOffsetX = { fullWidth -> -fullWidth }
+                            ) togetherWith slideOutHorizontally(
+                                animationSpec = tween(400),
+                                targetOffsetX = { fullWidth -> fullWidth }
+                            )
                         }
+                    },
+                    label = "Page Transition"
+                ) { targetTab ->
 
-                        is UiState.Ready -> {
-                            Page1(    user = current.users,
-                                userViewModel = userViewModel,
-                                onLoginSuccess = { selectedUser ->
-                                    loggedInUser = selectedUser
-                                    navigateTo(Tab.PAGE2)
-                                })
-                        }
+                    when (targetTab) {
 
-                        is UiState.Failed -> {
-                            Column {
-                                Text("Error: ${current.message}")
+                        // PAGE 1
+                        Tab.PAGE1 -> {
+                            when (val current = state) {
 
-                                Button(
-                                    onClick = {
-                                        userViewModel.load()
+                                is UiState.Loading -> {
+                                    CircularProgressIndicator()
+                                }
+
+                                is UiState.Ready -> {
+                                    Page1(
+                                        user = current.users,
+                                        userViewModel = userViewModel,
+                                        onLoginSuccess = { selectedUser ->
+                                            loggedInUser = selectedUser.id
+                                            navigateTo(Tab.PAGE2)
+                                        }
+                                    )
+                                }
+
+                                is UiState.Failed -> {
+                                    Column {
+                                        Text("Error: ${current.message}")
+
+                                        Button(
+                                            onClick = {
+                                                userViewModel.load()
+                                            }
+                                        ) {
+                                            Text("Try Again")
+                                        }
                                     }
-                                ) {
-                                    Text("Try Again")
                                 }
                             }
                         }
-                    }
-                }
-                Tab.PAGE2 -> {
-                    if (loggedInUser != null) {
-                        Page2(user = loggedInUser!!)
-                    } else {
-                        Text("No user logged in yet.")
-                    }
 
-                }
-                Tab.PAGE3 -> {
-                    when (val current = state) {
-                        is UiState.Loading -> {
-                            CircularProgressIndicator()
-                        }
+                        // PAGE 2
+                        Tab.PAGE2 -> {
+                            when (val current = state) {
 
-                        is UiState.Ready -> {
-                            loggedInUser?.let { user ->
-                                Page3(
-                                    user = user,
-                                    otherUsers = current.users.filter {
-                                        it.id != user.id
+                                is UiState.Loading -> {
+                                    CircularProgressIndicator()
+                                }
+
+                                is UiState.Ready -> {
+                                    val user = current.users.find {
+                                        it.id == loggedInUser
                                     }
-                                )
-                            } ?: Text("No user logged in yet.")
+
+                                    if (user != null) {
+                                        Page2(user = user)
+                                    } else {
+                                        Text("No user logged in yet.")
+                                    }
+                                }
+
+                                is UiState.Failed -> {
+                                    Text("Error: ${current.message}")
+                                }
+                            }
                         }
 
-                        is UiState.Failed -> {
-                            Text("Error: ${current.message}")
+                        // PAGE 3
+                        Tab.PAGE3 -> {
+                            when (val current = state) {
+
+                                is UiState.Loading -> {
+                                    CircularProgressIndicator()
+                                }
+
+                                is UiState.Ready -> {
+                                    val user = current.users.find {
+                                        it.id == loggedInUser
+                                    }
+
+                                    if (user != null) {
+                                        Page3(
+                                            user = user,
+                                            otherUsers = current.users.filter {
+                                                it.id != user.id
+                                            }
+                                        )
+                                    } else {
+                                        Text("No user logged in yet.")
+                                    }
+                                }
+
+                                is UiState.Failed -> {
+                                    Text("Error: ${current.message}")
+                                }
+                            }
+                        }
+
+                        // PAGE 4
+                        Tab.PAGE4 -> {
+                            when (val current = state) {
+
+                                is UiState.Loading -> {
+                                    CircularProgressIndicator()
+                                }
+
+                                is UiState.Ready -> {
+                                    val user = current.users.find {
+                                        it.id == loggedInUser
+                                    }
+
+                                    if (user != null) {
+                                        Page4(
+                                            user = user,
+                                            otherUsers = current.users
+                                        )
+                                    } else {
+                                        Text("No user logged in yet.")
+                                    }
+                                }
+
+                                is UiState.Failed -> {
+                                    Text("Error: ${current.message}")
+                                }
+                            }
+                        }
+
+                        // PAGE 5
+                        Tab.PAGE5 -> {
+                            Page5()
                         }
                     }
                 }
-
-
-                Tab.PAGE4 -> {when (val current = state) {
-                    is UiState.Loading -> {
-                        CircularProgressIndicator()
-                    }
-
-                    is UiState.Ready -> {
-                        loggedInUser?.let { user ->
-                            Page4(
-                                user = user,
-                                otherUsers = current.users
-
-                            )
-                        } ?: Text("No user logged in yet.")
-                    }
-
-                    is UiState.Failed -> {
-                        Text("Error: ${current.message}")
-                    }
-                }
-                }
-
-                Tab.PAGE5 -> Page5()
             }
         }
     }
 }
+

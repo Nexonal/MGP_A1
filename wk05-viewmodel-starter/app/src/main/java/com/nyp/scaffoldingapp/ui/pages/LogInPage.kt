@@ -27,18 +27,40 @@ import com.nyp.scaffoldingapp.data.UserApi
 import com.nyp.scaffoldingapp.ui.user.UserViewModel
 import com.nyp.scaffoldingapp.data.User
 import androidx.activity.compose.BackHandler
-
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.LaunchedEffect
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User) -> Unit, modifier: Modifier = Modifier) {
     val accounts = remember { mutableStateListOf<User>() }
     var showSignupPage by remember { mutableStateOf(false)}
     var showLoginPage by remember { mutableStateOf(false)}
-
     var isUnauthorized by remember {
         mutableStateOf(false)
     }
+    var isLoading by remember {
+        mutableStateOf(false)
+    }
+    var loggedInUser by remember {
+        mutableStateOf<User?>(null)
+    }
+    LaunchedEffect(isLoading) {
+        if (isLoading) {
 
+            // Simulate loading
+            delay(2000.milliseconds)
+
+            // Finish loading
+            isLoading = false
+
+            // Navigate to Page2
+            loggedInUser?.let { user ->
+                onLoginSuccess(user)
+            }
+
+        }
+    }
 
     Column(
         modifier
@@ -64,7 +86,7 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
         Spacer(Modifier.height(32.dp))
 
 
-        //Log in======================================================
+        //Log in====================================================
         Button(
             onClick = { showLoginPage = true },
             modifier = Modifier
@@ -89,19 +111,25 @@ fun Page1(user: List<User>, userViewModel: UserViewModel, onLoginSuccess: (User)
     if (showLoginPage) {
         LogInScreen(
             accounts = user,
-            onLoginSuccess = { loggedInName ->
-//                statusMessage = "Welcome back, $loggedInName!"
+            onLoginSuccess = { user ->
                 showLoginPage = false
-                onLoginSuccess(loggedInName)
+                loggedInUser = user
+                isLoading = true
             },
-            onClose = { showLoginPage = false }
+            onClose = {
+                showLoginPage = false
+            }
         )
     }
+
     if (isUnauthorized) {
         Text(
             text = "401: Authentication Failed",
             color = Color.Red
         )
+    }
+    if (isLoading) {
+        LoadingScreen()
     }
 }
 

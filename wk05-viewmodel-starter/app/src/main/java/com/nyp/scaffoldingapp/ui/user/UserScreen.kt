@@ -3,10 +3,12 @@ package com.nyp.scaffoldingapp.ui.user
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nyp.scaffoldingapp.data.User
 import com.nyp.scaffoldingapp.data.UiState
+import androidx.compose.runtime.DisposableEffect
 
 @Composable
 fun UserScreen(
@@ -25,6 +28,11 @@ fun UserScreen(
 ) {
     // Subscribe: whenever the ViewModel sets a new state, this screen recomposes.
     val state by viewModel.state.collectAsState()
+    DisposableEffect(viewModel) {
+        onDispose {
+            viewModel.cancelLoad()
+        }
+    }
 
     Box(modifier.fillMaxSize().padding(24.dp)) {
         // "val current = state" is needed: Kotlin cannot smart-cast a delegated property.
@@ -34,6 +42,7 @@ fun UserScreen(
             is UiState.Failed -> ErrorMessage(current.message, onRetry = viewModel::load)
         }
     }
+
 }
 
 @Composable
@@ -58,6 +67,23 @@ private fun UserContent(users: List<User>) {
 
 @Composable
 private fun ErrorMessage(message: String, onRetry: () -> Unit) {
-    // TODO 12: show the message, and a Retry button that calls onRetry.
-    Text(message)
+    Column {
+        Text(
+            text = "Something went wrong",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+
+        Text(
+            text = message
+        )
+
+        Spacer(Modifier.height(12.dp))
+
+        Button(
+            onClick = onRetry
+        ) {
+            Text("Try Again")
+        }
+    }
 }

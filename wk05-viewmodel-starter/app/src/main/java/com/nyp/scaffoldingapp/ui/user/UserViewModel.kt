@@ -10,9 +10,11 @@ import kotlinx.coroutines.launch
 import com.nyp.scaffoldingapp.data.UiState
 import com.nyp.scaffoldingapp.data.UnauthorizedException
 import com.nyp.scaffoldingapp.data.User
+import kotlinx.coroutines.Job
 
 class UserViewModel : ViewModel() {
     private var authenticationRejected = false
+    private var loadJob: Job? = null
 
     // Private and mutable inside; public and read-only outside.
     private val _state = MutableStateFlow<UiState>(UiState.Loading)
@@ -25,8 +27,9 @@ class UserViewModel : ViewModel() {
             return
         }
 
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             _state.value = UiState.Loading
+
 
             try {
                 val user = UserApi.fetchUser()
@@ -50,6 +53,10 @@ class UserViewModel : ViewModel() {
                 )
             }
         }
+    }
+    fun cancelLoad() {
+        loadJob?.cancel()
+        loadJob = null
     }
 //    fun updateUser(user: User) {
 //        viewModelScope.launch {
